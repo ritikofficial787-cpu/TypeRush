@@ -49,6 +49,9 @@
         <button type="button" class="nav-btn" data-route="leaderboards" aria-label="Practice History" title="Practice History">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
         </button>
+        <button type="button" class="nav-btn" data-route="keyboard" aria-label="3D Keyboard" title="3D Keyboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm2 0v8h12V6H6zm-3 12h18v2H3v-2zm5-9h2v2H8V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9z"/></svg>
+        </button>
         <button type="button" class="nav-btn" data-route="about" aria-label="About" title="About">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
         </button>
@@ -377,6 +380,59 @@
                 <button type="button" class="about-pill-btn" data-info-modal="discord">discord</button>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: 3D KEYBOARD TESTER -->
+      <section id="page-keyboard" class="page hidden">
+        <div class="kb-page-wrap">
+          <div class="kb-toolbar">
+            <div class="kb-title-group">
+              <h2>3D Mechanical Keyboard</h2>
+              <span class="kb-subtitle">Click any keycap or press keys on your keyboard to display live input</span>
+            </div>
+            <div class="kb-controls">
+              <div class="kb-pill-group" role="group" aria-label="Chassis finish">
+                <button type="button" class="kb-ctrl-btn active" data-kb-finish="bronze">bronze</button>
+                <button type="button" class="kb-ctrl-btn" data-kb-finish="obsidian">obsidian</button>
+                <button type="button" class="kb-ctrl-btn" data-kb-finish="theme">theme</button>
+              </div>
+              <div class="kb-pill-group" role="group" aria-label="Keyboard angle">
+                <button type="button" class="kb-ctrl-btn active" data-kb-view="tilt">3d tilt</button>
+                <button type="button" class="kb-ctrl-btn" data-kb-view="flat">top view</button>
+              </div>
+              <button type="button" class="kb-ctrl-btn active" id="kbSoundBtn">sound: on</button>
+              <button type="button" class="kb-ctrl-btn" id="kbClearBtn">clear screen</button>
+              <button type="button" class="kb-ctrl-btn" id="kbResetTestedBtn">reset keys</button>
+            </div>
+          </div>
+
+          <!-- Live Screen Display -->
+          <div class="kb-screen-panel" id="kbScreenPanel">
+            <div class="kb-screen-header">
+              <div class="kb-screen-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span class="kb-screen-label">LIVE KEY DISPLAY</span>
+              </div>
+              <div class="kb-inspector">
+                <span class="kb-badge">key: <strong id="kbInspectorKey">—</strong></span>
+                <span class="kb-badge">code: <strong id="kbInspectorCode">—</strong></span>
+                <span class="kb-badge">tested: <strong id="kbTestedCount">0 / 82</strong></span>
+              </div>
+            </div>
+            <div class="kb-screen-display"><span id="kbScreenText"></span><span class="kb-screen-caret" aria-hidden="true"></span></div>
+            <div class="kb-recent-chips" id="kbRecentChips">
+              <span class="kb-chip-placeholder">Press or click any key...</span>
+            </div>
+          </div>
+
+          <!-- 3D Keyboard Stage -->
+          <div class="kb-stage" id="kbStage">
+            <div class="kb-floor-shadow" aria-hidden="true"></div>
+            <div class="kb-chassis finish-bronze view-tilt" id="kbChassis">
+              <div class="kb-plate" id="kbGrid"></div>
+            </div>
           </div>
         </div>
       </section>

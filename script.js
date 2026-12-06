@@ -363,6 +363,8 @@
       }
     } else if (route === "leaderboards") {
       renderPracticeHistory();
+    } else if (route === "keyboard") {
+      setTimeout(() => $("kbClearBtn")?.blur(), 10);
     } else if (route === "settings") {
       renderSettingsPage();
     } else if (route === "account") {
@@ -2053,6 +2055,7 @@
       { label: "Toggle Colorful Mode", sub: settings.colorfulMode ? "on" : "off", action: () => { settings.colorfulMode = !settings.colorfulMode; saveSettings(); applyAllVisualSettings(); closeCommandLine(); } },
       { label: "Restart Test", sub: "tab + enter", action: () => { closeCommandLine(); navigateTo("test"); restartTest(); } },
       { label: "Go to Practice History", sub: "page", action: () => { closeCommandLine(); navigateTo("leaderboards"); } },
+      { label: "Go to 3D Keyboard", sub: "page", action: () => { closeCommandLine(); navigateTo("keyboard"); } },
       { label: "Go to About", sub: "page", action: () => { closeCommandLine(); navigateTo("about"); } },
       { label: "Go to Settings", sub: "page", action: () => { closeCommandLine(); navigateTo("settings"); } }
     ];
@@ -2536,7 +2539,18 @@
         return;
       }
 
+      if (currentRoute === "keyboard") {
+        handleKeyboardTesterKeyDown(e);
+        return;
+      }
+
       handleTypingKeyDown(e);
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (currentRoute === "keyboard" && !isAnyModalOpen()) {
+        handleKeyboardTesterKeyUp(e);
+      }
     });
 
     document.addEventListener("mousemove", () => {
@@ -2709,11 +2723,273 @@
     });
   }
 
+  // ---------- 3D Mechanical Keyboard Tester ----------
+  const KB_LAYOUT_75 = [
+    [
+      { code: "Escape", label: "Esc", u: 1 },
+      { code: "F1", label: "F1", u: 1 },
+      { code: "F2", label: "F2", u: 1 },
+      { code: "F3", label: "F3", u: 1 },
+      { code: "F4", label: "F4", u: 1 },
+      { code: "F5", label: "F5", u: 1 },
+      { code: "F6", label: "F6", u: 1 },
+      { code: "F7", label: "F7", u: 1 },
+      { code: "F8", label: "F8", u: 1 },
+      { code: "F9", label: "F9", u: 1 },
+      { code: "F10", label: "F10", u: 1 },
+      { code: "F11", label: "F11", u: 1 },
+      { code: "F12", label: "F12", u: 1 },
+      { code: "PrintScreen", label: "PrtSc", u: 1 },
+      { code: "Pause", label: "Pause", u: 1 },
+      { code: "Delete", label: "Del", u: 1 }
+    ],
+    [
+      { code: "Backquote", label: "`", char: "`", u: 1 },
+      { code: "Digit1", label: "1", char: "1", u: 1 },
+      { code: "Digit2", label: "2", char: "2", u: 1 },
+      { code: "Digit3", label: "3", char: "3", u: 1 },
+      { code: "Digit4", label: "4", char: "4", u: 1 },
+      { code: "Digit5", label: "5", char: "5", u: 1 },
+      { code: "Digit6", label: "6", char: "6", u: 1 },
+      { code: "Digit7", label: "7", char: "7", u: 1 },
+      { code: "Digit8", label: "8", char: "8", u: 1 },
+      { code: "Digit9", label: "9", char: "9", u: 1 },
+      { code: "Digit0", label: "0", char: "0", u: 1 },
+      { code: "Minus", label: "-", char: "-", u: 1 },
+      { code: "Equal", label: "=", char: "=", u: 1 },
+      { code: "Backspace", label: "Bksp", u: 2 },
+      { code: "Home", label: "Home", u: 1 }
+    ],
+    [
+      { code: "Tab", label: "Tab", u: 1.5 },
+      { code: "KeyQ", label: "Q", char: "q", u: 1 },
+      { code: "KeyW", label: "W", char: "w", u: 1 },
+      { code: "KeyE", label: "E", char: "e", u: 1 },
+      { code: "KeyR", label: "R", char: "r", u: 1 },
+      { code: "KeyT", label: "T", char: "t", u: 1 },
+      { code: "KeyY", label: "Y", char: "y", u: 1 },
+      { code: "KeyU", label: "U", char: "u", u: 1 },
+      { code: "KeyI", label: "I", char: "i", u: 1 },
+      { code: "KeyO", label: "O", char: "o", u: 1 },
+      { code: "KeyP", label: "P", char: "p", u: 1 },
+      { code: "BracketLeft", label: "[", char: "[", u: 1 },
+      { code: "BracketRight", label: "]", char: "]", u: 1 },
+      { code: "Backslash", label: "\\", char: "\\", u: 1.5 },
+      { code: "PageUp", label: "PgUp", u: 1 }
+    ],
+    [
+      { code: "CapsLock", label: "Caps", u: 1.75 },
+      { code: "KeyA", label: "A", char: "a", u: 1 },
+      { code: "KeyS", label: "S", char: "s", u: 1 },
+      { code: "KeyD", label: "D", char: "d", u: 1 },
+      { code: "KeyF", label: "F", char: "f", u: 1 },
+      { code: "KeyG", label: "G", char: "g", u: 1 },
+      { code: "KeyH", label: "H", char: "h", u: 1 },
+      { code: "KeyJ", label: "J", char: "j", u: 1 },
+      { code: "KeyK", label: "K", char: "k", u: 1 },
+      { code: "KeyL", label: "L", char: "l", u: 1 },
+      { code: "Semicolon", label: ";", char: ";", u: 1 },
+      { code: "Quote", label: "'", char: "'", u: 1 },
+      { code: "Enter", label: "Enter", u: 2.25 },
+      { code: "PageDown", label: "PgDn", u: 1 }
+    ],
+    [
+      { code: "ShiftLeft", label: "Shift", u: 2.25 },
+      { code: "KeyZ", label: "Z", char: "z", u: 1 },
+      { code: "KeyX", label: "X", char: "x", u: 1 },
+      { code: "KeyC", label: "C", char: "c", u: 1 },
+      { code: "KeyV", label: "V", char: "v", u: 1 },
+      { code: "KeyB", label: "B", char: "b", u: 1 },
+      { code: "KeyN", label: "N", char: "n", u: 1 },
+      { code: "KeyM", label: "M", char: "m", u: 1 },
+      { code: "Comma", label: ",", char: ",", u: 1 },
+      { code: "Period", label: ".", char: ".", u: 1 },
+      { code: "Slash", label: "/", char: "/", u: 1 },
+      { code: "ShiftRight", label: "Shift", u: 1.75 },
+      { code: "ArrowUp", label: "↑", u: 1 },
+      { code: "End", label: "End", u: 1 }
+    ],
+    [
+      { code: "ControlLeft", label: "Ctrl", u: 1.25 },
+      { code: "MetaLeft", label: "Win", u: 1.25 },
+      { code: "AltLeft", label: "Alt", u: 1.25 },
+      { code: "Space", label: "Space", char: " ", u: 6.25 },
+      { code: "AltRight", label: "Alt", u: 1 },
+      { code: "ContextMenu", label: "Fn", u: 1 },
+      { code: "ControlRight", label: "Ctrl", u: 1 },
+      { code: "ArrowLeft", label: "←", u: 1 },
+      { code: "ArrowDown", label: "↓", u: 1 },
+      { code: "ArrowRight", label: "→", u: 1 }
+    ]
+  ];
+
+  const kbTesterState = {
+    soundEnabled: true,
+    buffer: "",
+    recent: [],
+    testedCodes: new Set(),
+    totalKeys: KB_LAYOUT_75.reduce((sum, r) => sum + r.length, 0),
+    keyMap: new Map()
+  };
+
+  function initKeyboardTester() {
+    const grid = $("kbGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    kbTesterState.keyMap.clear();
+
+    KB_LAYOUT_75.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "kb-row";
+      row.forEach((keyDef) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "kb-key";
+        btn.style.setProperty("--u", String(keyDef.u));
+        btn.dataset.code = keyDef.code;
+        btn.textContent = keyDef.label;
+
+        btn.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          activateKeyboardKey(keyDef.code, keyDef.char || keyDef.label, keyDef);
+        });
+        const release = () => releaseKeyboardKey(keyDef.code);
+        btn.addEventListener("pointerup", release);
+        btn.addEventListener("pointerleave", release);
+        btn.addEventListener("pointercancel", release);
+
+        kbTesterState.keyMap.set(keyDef.code, { el: btn, def: keyDef });
+        rowEl.appendChild(btn);
+      });
+      grid.appendChild(rowEl);
+    });
+
+    updateKeyboardScreen();
+
+    qsa("[data-kb-finish]").forEach((b) => {
+      b.addEventListener("click", () => {
+        qsa("[data-kb-finish]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const chassis = $("kbChassis");
+        chassis.classList.remove("finish-bronze", "finish-obsidian", "finish-theme");
+        chassis.classList.add(`finish-${b.dataset.kbFinish}`);
+      });
+    });
+
+    qsa("[data-kb-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        qsa("[data-kb-view]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const chassis = $("kbChassis");
+        chassis.classList.remove("view-tilt", "view-flat");
+        chassis.classList.add(`view-${b.dataset.kbView}`);
+      });
+    });
+
+    $("kbSoundBtn").addEventListener("click", () => {
+      kbTesterState.soundEnabled = !kbTesterState.soundEnabled;
+      $("kbSoundBtn").textContent = kbTesterState.soundEnabled ? "sound: on" : "sound: off";
+      $("kbSoundBtn").classList.toggle("active", kbTesterState.soundEnabled);
+    });
+
+    $("kbClearBtn").addEventListener("click", () => {
+      kbTesterState.buffer = "";
+      kbTesterState.recent = [];
+      $("kbInspectorKey").textContent = "—";
+      $("kbInspectorCode").textContent = "—";
+      updateKeyboardScreen();
+    });
+
+    $("kbResetTestedBtn").addEventListener("click", () => {
+      kbTesterState.testedCodes.clear();
+      kbTesterState.keyMap.forEach(({ el }) => el.classList.remove("tested", "pressed"));
+      updateKeyboardScreen();
+    });
+  }
+
+  function activateKeyboardKey(code, displayKey, defOverride = null) {
+    const entry = kbTesterState.keyMap.get(code);
+    const def = defOverride || entry?.def;
+    if (entry) {
+      entry.el.classList.add("pressed", "tested");
+      kbTesterState.testedCodes.add(code);
+    }
+
+    if (kbTesterState.soundEnabled) {
+      playTestStartSound();
+    }
+
+    // Update live screen buffer
+    if (code === "Backspace") {
+      kbTesterState.buffer = kbTesterState.buffer.slice(0, -1);
+    } else if (code === "Delete") {
+      kbTesterState.buffer = "";
+    } else if (code === "Space") {
+      kbTesterState.buffer += " ";
+    } else if (code === "Enter") {
+      kbTesterState.buffer += "\n";
+    } else if (code === "Tab") {
+      kbTesterState.buffer += "  ";
+    } else if (displayKey && displayKey.length === 1) {
+      kbTesterState.buffer += displayKey;
+    } else if (def) {
+      kbTesterState.buffer += `[${def.label}] `;
+    }
+
+    if (kbTesterState.buffer.length > 400) {
+      kbTesterState.buffer = kbTesterState.buffer.slice(-400);
+    }
+
+    const chipName = code === "Space" ? "Space" : (displayKey && displayKey.length === 1 ? displayKey : (def?.label || code));
+    kbTesterState.recent.unshift(chipName);
+    kbTesterState.recent = kbTesterState.recent.slice(0, 12);
+
+    $("kbInspectorKey").textContent = chipName;
+    $("kbInspectorCode").textContent = code;
+    updateKeyboardScreen();
+  }
+
+  function releaseKeyboardKey(code) {
+    const entry = kbTesterState.keyMap.get(code);
+    if (entry) entry.el.classList.remove("pressed");
+  }
+
+  function updateKeyboardScreen() {
+    $("kbScreenText").textContent = kbTesterState.buffer;
+    $("kbTestedCount").textContent = `${kbTesterState.testedCodes.size} / ${kbTesterState.totalKeys}`;
+
+    const chips = $("kbRecentChips");
+    chips.innerHTML = "";
+    if (kbTesterState.recent.length === 0) {
+      chips.innerHTML = `<span class="kb-chip-placeholder">Press or click any key...</span>`;
+      return;
+    }
+    kbTesterState.recent.forEach((label, idx) => {
+      const sp = document.createElement("span");
+      sp.className = `kb-chip${idx === 0 ? " latest" : ""}`;
+      sp.textContent = label;
+      chips.appendChild(sp);
+    });
+  }
+
+  function handleKeyboardTesterKeyDown(e) {
+    if (["Space", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+      e.preventDefault();
+    }
+    if (e.repeat) return;
+    activateKeyboardKey(e.code, e.key);
+  }
+
+  function handleKeyboardTesterKeyUp(e) {
+    releaseKeyboardKey(e.code);
+  }
+
   // ---------- Init ----------
   function init() {
     applyAllVisualSettings();
     updateAccountHeaderUI();
     renderNotifications();
+    initKeyboardTester();
     setupAuthForms();
     setupChartHover();
     bindEvents();
@@ -2730,7 +3006,7 @@
     }
 
     restartTest();
-    const validRoutes = ["test", "leaderboards", "about", "settings", "login", "account"];
+    const validRoutes = ["test", "leaderboards", "keyboard", "about", "settings", "login", "account"];
     if (validRoutes.includes(routePart)) {
       navigateTo(routePart, false);
     } else {
