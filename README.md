@@ -66,11 +66,11 @@ Built completely without frontend frameworks, databases, or backend dependencies
 ### 📊 Results & Performance Tracking
 - **Interactive Canvas Chart**: HiDPI `<canvas>` plotting per-second **WPM**, **Raw WPM**, **Burst**, and **Error (`×`)** markers with interactive series toggles, axis scaling, and hover tooltips.
 - **Post-Test Tools**: Review **Words History**, watch keystroke **Test Replay**, drill missed words with **Practice Missed Words**, or download a styled **PNG Result Card**.
-- **Local Profile & Leaderboards**: Offline register/login forms with frontend validation, XP & level progression, Personal Bests across `time` and `words` presets, recent test history, and All-Time / Daily / Weekly XP leaderboards.
+- **Local Profile & Practice History**: Offline register/login forms with frontend validation, XP & level progression, Personal Bests across `time` and `words` presets, and a **Practice History** view tracking every session by date, time, duration, WPM, accuracy, mode, and language with date filtering and sorting.
 
 ### 🎨 Themes, Command Line & Desktop Support
 - **Command Line (`Esc` or `Ctrl + Shift + P`)**: Keyboard-navigable command palette with **live theme preview**.
-- **23 Built-In Themes + Custom Editor**: Includes `serika dark`, `serika`, `dracula`, `nord`, `catppuccin`, `gruvbox dark`, `monokai`, `onedark`, `rose pine`, `vscode`, `solarized dark`, `matrix`, and more.
+- **24 Built-In Themes + Custom Editor**: Includes `typerush studio` (signature default), `serika dark`, `dracula`, `nord`, `catppuccin`, `gruvbox dark`, `monokai`, `onedark`, `rose pine`, `vscode`, `solarized dark`, `matrix`, and more.
 - **Electron Desktop Application**: Secure `BrowserWindow` (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`), hidden menu bar, minimum window size (`640×520`), custom TypeRush keycap icon, and full offline functionality.
 
 ---
@@ -89,7 +89,12 @@ Built completely without frontend frameworks, databases, or backend dependencies
 
 <br />
 
-### Settings & 23+ Color Themes
+### Practice History by Date
+<img src="assets/screenshot-history.png" alt="TypeRush Practice History by Date" width="840" />
+
+<br />
+
+### Settings & 24+ Color Themes
 <img src="assets/screenshot-themes.png" alt="TypeRush Theme Presets" width="840" />
 
 </div>
@@ -153,6 +158,7 @@ TypeRush/
 │   ├── icon.ico               # Multi-resolution Windows app & installer icon
 │   ├── icon.png               # 256×256 PNG application icon
 │   ├── logo.svg               # TypeRush keycap vector logo
+│   ├── screenshot-history.png # Practice history screenshot
 │   ├── screenshot-home.png    # Typing test screenshot
 │   ├── screenshot-results.png # Results & chart screenshot
 │   └── screenshot-themes.png  # Settings & themes screenshot

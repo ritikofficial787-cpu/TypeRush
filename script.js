@@ -8,16 +8,16 @@
   const STORAGE_PRACTICE_HISTORY = "mt_recreation_practice_history_v1";
 
   const DEFAULT_SETTINGS = {
-    theme: "serika_dark",
+    theme: "typerush_noir",
     customTheme: {
-      bg: "#323437",
-      main: "#e2b714",
-      caret: "#e2b714",
-      sub: "#646669",
-      subAlt: "#2c2e31",
-      text: "#d1d0c5",
-      error: "#ca4754",
-      errorExtra: "#7e2a33"
+      bg: "#0b0f17",
+      main: "#ffbe3b",
+      caret: "#38bdf8",
+      sub: "#64748b",
+      subAlt: "#141b27",
+      text: "#eef2f7",
+      error: "#fb4d6d",
+      errorExtra: "#9e2239"
     },
     usingCustomTheme: false,
     mode: "time",

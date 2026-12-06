@@ -7,6 +7,7 @@ window.MONKEY_DATA = {
   version: "v26.43.0",
 
   themes: [
+    { id: "typerush_noir", name: "typerush studio", bg: "#0b0f17", main: "#ffbe3b", caret: "#38bdf8", sub: "#64748b", subAlt: "#141b27", text: "#eef2f7", error: "#fb4d6d", errorExtra: "#9e2239", dark: true },
     { id: "serika_dark", name: "serika dark", bg: "#323437", main: "#e2b714", caret: "#e2b714", sub: "#646669", subAlt: "#2c2e31", text: "#d1d0c5", error: "#ca4754", errorExtra: "#7e2a33", dark: true },
     { id: "serika", name: "serika", bg: "#e1e1e3", main: "#e2b714", caret: "#e2b714", sub: "#aaaeb3", subAlt: "#d1d3d6", text: "#323437", error: "#da3333", errorExtra: "#791717", dark: false },
     { id: "dracula", name: "dracula", bg: "#282a36", main: "#bd93f9", caret: "#bd93f9", sub: "#6272a4", subAlt: "#21222c", text: "#f8f8f2", error: "#ff5555", errorExtra: "#a52828", dark: true },

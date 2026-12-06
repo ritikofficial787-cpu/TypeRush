@@ -13,7 +13,7 @@ function createMainWindow() {
     minWidth: 640,
     minHeight: 520,
     title: "TypeRush",
-    backgroundColor: "#323437",
+    backgroundColor: "#0b0f17",
     icon: path.join(__dirname, "assets", "icon.ico"),
     autoHideMenuBar: true,
     show: false,
