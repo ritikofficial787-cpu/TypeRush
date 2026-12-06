@@ -22,12 +22,18 @@
 </p>
 
 <p>
-  <a href="https://github.com/ritikofficial787-cpu/TypeRush">Repository</a> •
+  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe">
+    <img src="https://img.shields.io/badge/Download_for_Windows_(.exe)-ffbe3b?style=for-the-badge&logo=windows&logoColor=111111" alt="Download TypeRush for Windows" />
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe">Download App</a> •
   <a href="#-live-demo">Live Demo</a> •
   <a href="#-features">Features</a> •
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-installation">Installation</a> •
-  <a href="#-desktop-application-windows-installer">Desktop App</a>
+  <a href="#-desktop-application-windows-installer">Build from Source</a>
 </p>
 
 </div>
@@ -114,7 +120,17 @@ Built completely without frontend frameworks, databases, or backend dependencies
 
 ---
 
-## 🚀 Installation
+## ⬇️ Download Desktop App (No Coding Required)
+
+Want to install **TypeRush** directly on your Windows PC without cloning or running commands?
+
+1. Click **[Download TypeRush Setup 1.0.0.exe](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe)** (or browse [Releases](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest)).
+2. Double-click the downloaded `.exe` installer *(if Windows SmartScreen appears, click **More info** -> **Run anyway**)*.
+3. Launch **TypeRush** from your Desktop or Start Menu shortcut — works **100% offline**!
+
+---
+
+## 🚀 Installation (Run from Source)
 
 Clone the repository and run **TypeRush** locally:
 
@@ -153,7 +169,7 @@ You can run `TypeRush Setup 1.0.0.exe` on any Windows x64 machine to install **T
 TypeRush/
 ├── assets/
 │   ├── banner.svg             # Animated README hero banner
-│   ├── data.js                # Word lists, quotes, themes, settings schema & leaderboard data
+│   ├── data.js                # Word lists, quotes, themes & settings schema
 │   ├── demo.gif               # Animated desktop app walkthrough
 │   ├── icon.ico               # Multi-resolution Windows app & installer icon
 │   ├── icon.png               # 256×256 PNG application icon
