@@ -155,62 +155,25 @@ window.MONKEY_DATA = {
   },
 
   quotes: [
-    { id: 1, length: "short", text: "Simplicity is prerequisite for reliability.", source: "Edsger W. Dijkstra" },
-    { id: 2, length: "short", text: "Programs must be written for people to read, and only incidentally for machines to execute.", source: "Harold Abelson" },
-    { id: 3, length: "short", text: "The only way to do great work is to love what you do.", source: "Steve Jobs" },
-    { id: 4, length: "short", text: "In the middle of difficulty lies opportunity.", source: "Albert Einstein" },
-    { id: 5, length: "medium", text: "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away. Good design stays out of your way so your thoughts flow directly to the screen.", source: "Antoine de Saint-Exupery" },
-    { id: 6, length: "medium", text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. Practice makes clarity second nature over time.", source: "Martin Fowler" },
-    { id: 7, length: "medium", text: "First, solve the problem. Then, write the code. Rushing to type before understanding the structure only creates more friction down the road.", source: "John Johnson" },
-    { id: 8, length: "long", text: "Typing is the bridge between thought and digital creation. When your fingers move without hesitation, your mind is free to focus entirely on logic, rhythm, and expression. Accuracy always builds speed faster than speed builds accuracy, because every correction breaks your flow and teaches your hands the wrong pattern.", source: "TypeRush Community" },
-    { id: 9, length: "long", text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit. Every deliberate session spent focusing on clean keystrokes, steady cadence, and relaxed posture compounds into effortless muscle memory over weeks and months.", source: "Will Durant" },
-    { id: 10, length: "thicc", text: "A mechanical keyboard clacks with quiet certainty while the cursor glides across dark slate. Notice how the mind settles when distractions fade away: no popups, no noise, only a clean row of words waiting to be turned into rhythm. Keep your eyes two words ahead, breathe evenly, and let errors pass only if recovering takes longer than pressing forward. Speed is simply what happens when accuracy becomes automatic and every unnecessary motion disappears from your hands." , source: "TypeRush Zen Essay" }
+    { id: 1, lang: "english", length: "short", text: "Simplicity is prerequisite for reliability.", source: "Edsger W. Dijkstra" },
+    { id: 2, lang: "english", length: "short", text: "Programs must be written for people to read, and only incidentally for machines to execute.", source: "Harold Abelson" },
+    { id: 3, lang: "english", length: "short", text: "The only way to do great work is to love what you do.", source: "Steve Jobs" },
+    { id: 4, lang: "english", length: "short", text: "In the middle of difficulty lies opportunity.", source: "Albert Einstein" },
+    { id: 5, lang: "english", length: "medium", text: "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away. Good design stays out of your way so your thoughts flow directly to the screen.", source: "Antoine de Saint-Exupery" },
+    { id: 6, lang: "english", length: "medium", text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. Practice makes clarity second nature over time.", source: "Martin Fowler" },
+    { id: 7, lang: "english", length: "medium", text: "First, solve the problem. Then, write the code. Rushing to type before understanding the structure only creates more friction down the road.", source: "John Johnson" },
+    { id: 8, lang: "english", length: "long", text: "Typing is the bridge between thought and digital creation. When your fingers move without hesitation, your mind is free to focus entirely on logic, rhythm, and expression. Accuracy always builds speed faster than speed builds accuracy, because every correction breaks your flow and teaches your hands the wrong pattern.", source: "TypeRush Community" },
+    { id: 9, lang: "english", length: "long", text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit. Every deliberate session spent focusing on clean keystrokes, steady cadence, and relaxed posture compounds into effortless muscle memory over weeks and months.", source: "Will Durant" },
+    { id: 10, lang: "english", length: "thicc", text: "A mechanical keyboard clacks with quiet certainty while the cursor glides across dark slate. Notice how the mind settles when distractions fade away: no popups, no noise, only a clean row of words waiting to be turned into rhythm. Keep your eyes two words ahead, breathe evenly, and let errors pass only if recovering takes longer than pressing forward. Speed is simply what happens when accuracy becomes automatic and every unnecessary motion disappears from your hands.", source: "TypeRush Zen Essay" },
+    { id: 11, lang: "code_python", length: "short", text: "def greet(name): return f'Hello, {name}'", source: "Python Snippet" },
+    { id: 12, lang: "code_python", length: "medium", text: "def filter_even(nums): return [n for n in nums if n % 2 == 0]", source: "Python List Comprehension" },
+    { id: 13, lang: "code_javascript", length: "short", text: "const sum = (a, b) => a + b;", source: "JavaScript Snippet" },
+    { id: 14, lang: "code_javascript", length: "medium", text: "const active = users.filter((u) => u.active).map((u) => u.name);", source: "JavaScript Array Pipeline" },
+    { id: 15, lang: "spanish", length: "short", text: "La practica constante convierte el esfuerzo en ritmo y precision.", source: "Practica en Espanol" },
+    { id: 16, lang: "spanish", length: "medium", text: "Escribir rapido empieza con escribir bien. Cada palabra limpia entrena tus dedos para mantener un flujo natural sin pausas innecesarias.", source: "Consejo de Escritura" },
+    { id: 17, lang: "french", length: "short", text: "La regularite transforme chaque frappe en un geste simple et fluide.", source: "Pratique en Francais" },
+    { id: 18, lang: "german", length: "short", text: "Sauberes Tippen baut Geschwindigkeit ganz von selbst durch ruhige Routine auf.", source: "Ubung auf Deutsch" }
   ],
-
-  leaderboardData: {
-    "alltime_15": [
-      { rank: 1, name: "Rocket", badge: "Mythical", wpm: 256.4, acc: 99.12, raw: 258.0, consistency: 92.4, date: "14 Nov 2026", time: "18:42" },
-      { rank: 2, name: "Joshu", badge: "OG Account", wpm: 249.8, acc: 98.65, raw: 252.1, consistency: 91.0, date: "02 Dec 2026", time: "21:15" },
-      { rank: 3, name: "myth", badge: "Contributor", wpm: 244.1, acc: 97.90, raw: 247.6, consistency: 89.7, date: "28 Nov 2026", time: "14:09" },
-      { rank: 4, name: "syrup", badge: "Supporter", wpm: 238.6, acc: 98.40, raw: 241.0, consistency: 90.2, date: "19 Oct 2026", time: "09:31" },
-      { rank: 5, name: "kaito", badge: "", wpm: 234.2, acc: 97.45, raw: 239.4, consistency: 88.5, date: "04 Dec 2026", time: "23:11" },
-      { rank: 6, name: "vortex", badge: "OG Account", wpm: 229.9, acc: 98.05, raw: 233.2, consistency: 89.1, date: "11 Nov 2026", time: "16:48" },
-      { rank: 7, name: "clack", badge: "", wpm: 226.5, acc: 96.88, raw: 231.0, consistency: 87.3, date: "22 Nov 2026", time: "11:20" },
-      { rank: 8, name: "aurora", badge: "Supporter", wpm: 221.7, acc: 98.91, raw: 223.8, consistency: 91.8, date: "30 Nov 2026", time: "20:04" },
-      { rank: 9, name: "zenith", badge: "", wpm: 218.4, acc: 97.12, raw: 222.5, consistency: 86.9, date: "17 Nov 2026", time: "07:55" },
-      { rank: 10, name: "nova", badge: "", wpm: 215.0, acc: 97.80, raw: 218.1, consistency: 88.0, date: "05 Dec 2026", time: "19:27" },
-      { rank: 11, name: "drift", badge: "", wpm: 211.3, acc: 96.50, raw: 216.0, consistency: 85.4, date: "01 Dec 2026", time: "12:14" },
-      { rank: 12, name: "pixel", badge: "OG Account", wpm: 208.9, acc: 98.20, raw: 211.4, consistency: 89.6, date: "25 Nov 2026", time: "15:39" }
-    ],
-    "alltime_60": [
-      { rank: 1, name: "Joshu", badge: "OG Account", wpm: 221.8, acc: 98.74, raw: 224.0, consistency: 91.2, date: "29 Nov 2026", time: "17:05" },
-      { rank: 2, name: "Rocket", badge: "Mythical", wpm: 218.5, acc: 98.10, raw: 221.3, consistency: 90.4, date: "12 Nov 2026", time: "19:22" },
-      { rank: 3, name: "aurora", badge: "Supporter", wpm: 212.4, acc: 99.02, raw: 214.1, consistency: 92.6, date: "03 Dec 2026", time: "22:18" },
-      { rank: 4, name: "myth", badge: "Contributor", wpm: 207.9, acc: 97.85, raw: 211.2, consistency: 88.9, date: "20 Nov 2026", time: "10:44" },
-      { rank: 5, name: "syrup", badge: "Supporter", wpm: 203.1, acc: 97.60, raw: 206.8, consistency: 88.1, date: "15 Nov 2026", time: "13:50" },
-      { rank: 6, name: "vortex", badge: "OG Account", wpm: 199.4, acc: 98.12, raw: 202.0, consistency: 89.5, date: "04 Dec 2026", time: "08:19" },
-      { rank: 7, name: "kaito", badge: "", wpm: 195.8, acc: 96.95, raw: 200.4, consistency: 86.7, date: "27 Nov 2026", time: "21:33" },
-      { rank: 8, name: "pixel", badge: "OG Account", wpm: 192.2, acc: 97.90, raw: 194.9, consistency: 88.8, date: "18 Nov 2026", time: "16:12" }
-    ],
-    "daily_15": [
-      { rank: 1, name: "kaito", badge: "", wpm: 224.6, acc: 98.50, raw: 227.1, consistency: 90.3, date: "06 Dec 2026", time: "11:40" },
-      { rank: 2, name: "nova", badge: "", wpm: 213.8, acc: 97.92, raw: 216.9, consistency: 88.9, date: "06 Dec 2026", time: "10:15" },
-      { rank: 3, name: "aurora", badge: "Supporter", wpm: 209.1, acc: 99.10, raw: 210.5, consistency: 92.1, date: "06 Dec 2026", time: "09:08" },
-      { rank: 4, name: "drift", badge: "", wpm: 196.4, acc: 97.10, raw: 200.8, consistency: 87.2, date: "06 Dec 2026", time: "12:51" },
-      { rank: 5, name: "clack", badge: "", wpm: 188.7, acc: 96.40, raw: 193.5, consistency: 85.8, date: "06 Dec 2026", time: "08:30" }
-    ],
-    "daily_60": [
-      { rank: 1, name: "aurora", badge: "Supporter", wpm: 205.2, acc: 98.88, raw: 207.4, consistency: 91.5, date: "06 Dec 2026", time: "11:22" },
-      { rank: 2, name: "kaito", badge: "", wpm: 194.6, acc: 97.40, raw: 198.2, consistency: 88.4, date: "06 Dec 2026", time: "09:47" },
-      { rank: 3, name: "pixel", badge: "OG Account", wpm: 187.0, acc: 98.05, raw: 189.6, consistency: 89.0, date: "06 Dec 2026", time: "12:19" }
-    ],
-    "weekly_xp": [
-      { rank: 1, name: "syrup", badge: "Supporter", wpm: 184.2, acc: 97.8, raw: 187.5, consistency: 89.2, xp: "48,920 XP", date: "06 Dec 2026", time: "14:55" },
-      { rank: 2, name: "nova", badge: "", wpm: 176.9, acc: 97.1, raw: 180.1, consistency: 87.6, xp: "42,150 XP", date: "06 Dec 2026", time: "13:10" },
-      { rank: 3, name: "drift", badge: "", wpm: 168.4, acc: 96.4, raw: 172.9, consistency: 86.0, xp: "37,640 XP", date: "06 Dec 2026", time: "12:03" },
-      { rank: 4, name: "clack", badge: "", wpm: 162.0, acc: 95.9, raw: 167.2, consistency: 84.9, xp: "31,200 XP", date: "06 Dec 2026", time: "10:42" }
-    ]
-  },
 
   notifications: [
     {
@@ -491,16 +454,5 @@ window.MONKEY_DATA = {
         }
       ]
     }
-  ],
-
-  histogramBins: [
-    { wpm: 10, count: 120 }, { wpm: 20, count: 480 }, { wpm: 30, count: 1450 },
-    { wpm: 40, count: 3820 }, { wpm: 50, count: 7640 }, { wpm: 60, count: 12900 },
-    { wpm: 70, count: 16850 }, { wpm: 80, count: 17920 }, { wpm: 90, count: 15100 },
-    { wpm: 100, count: 11200 }, { wpm: 110, count: 7450 }, { wpm: 120, count: 4620 },
-    { wpm: 130, count: 2740 }, { wpm: 140, count: 1490 }, { wpm: 150, count: 790 },
-    { wpm: 160, count: 410 }, { wpm: 170, count: 195 }, { wpm: 180, count: 95 },
-    { wpm: 190, count: 45 }, { wpm: 200, count: 22 }, { wpm: 210, count: 9 },
-    { wpm: 220, count: 4 }
   ]
 };

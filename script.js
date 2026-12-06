@@ -5,6 +5,7 @@
   const STORAGE_SETTINGS = "mt_recreation_settings_v1";
   const STORAGE_USER = "mt_recreation_user_v1";
   const STORAGE_USERS_DB = "mt_recreation_users_db_v1";
+  const STORAGE_PRACTICE_HISTORY = "mt_recreation_practice_history_v1";
 
   const DEFAULT_SETTINGS = {
     theme: "serika_dark",
@@ -85,12 +86,11 @@
     scrollOffset: 0
   };
 
-  // Leaderboards State
-  const lbState = {
-    scope: "alltime", // alltime | weekly | daily
-    mode: "15", // 15 | 60
-    page: 1,
-    countdownSec: 892
+  // Practice History State
+  const historyState = {
+    dateFilter: "all", // 'all' | 'today' | 'YYYY-MM-DD'
+    sort: "newest", // 'newest' | 'wpm' | 'acc'
+    page: 1
   };
 
   // Chart Display State
@@ -163,6 +163,19 @@
     }
   }
 
+  function loadPracticeHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PRACTICE_HISTORY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function savePracticeHistory(items) {
+    localStorage.setItem(STORAGE_PRACTICE_HISTORY, JSON.stringify(items.slice(0, 200)));
+  }
+
   // ---------- Toasts ----------
   function showToast(message, isError = false) {
     const container = $("toastContainer");
@@ -196,7 +209,6 @@
     if (persist) {
       saveSettings();
     }
-    if (currentRoute === "about") drawAboutHistogram();
     if (currentRoute === "settings") renderThemeGrid($("settingsSearchInput").value.trim().toLowerCase());
     if (testState.finished && testState.lastResult) drawResultsChart();
   }
@@ -350,9 +362,7 @@
         drawResultsChart();
       }
     } else if (route === "leaderboards") {
-      renderLeaderboards();
-    } else if (route === "about") {
-      requestAnimationFrame(drawAboutHistogram);
+      renderPracticeHistory();
     } else if (route === "settings") {
       renderSettingsPage();
     } else if (route === "account") {
@@ -506,11 +516,13 @@
     } else if (settings.mode === "zen") {
       rawWords = [""];
     } else if (settings.mode === "quote") {
+      const langQuotes = DATA.quotes.filter((q) => !q.lang || q.lang === settings.language);
+      const baseQuotes = langQuotes.length > 0 ? langQuotes : DATA.quotes;
       const pool =
         settings.quoteLength === "all"
-          ? DATA.quotes
-          : DATA.quotes.filter((q) => q.length === settings.quoteLength);
-      const picked = forcedQuote || pool[Math.floor(Math.random() * pool.length)] || DATA.quotes[0];
+          ? baseQuotes
+          : baseQuotes.filter((q) => q.length === settings.quoteLength);
+      const picked = forcedQuote || pool[Math.floor(Math.random() * pool.length)] || baseQuotes[0];
       testState.activeQuote = picked;
       rawWords = picked.text.trim().split(/\s+/);
     } else if (settings.mode === "custom") {
@@ -1123,6 +1135,11 @@
 
     const langLabel = (DATA.languages[settings.language] || DATA.languages.english).label;
 
+    const nowDate = new Date();
+    const isoDate = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, "0")}-${String(nowDate.getDate()).padStart(2, "0")}`;
+    const displayDate = nowDate.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    const timeOfDay = nowDate.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
     const resultObj = {
       wpm: failed ? 0 : metrics.wpm,
       raw: metrics.raw,
@@ -1135,11 +1152,31 @@
       failed,
       failReason,
       isPb: false,
-      date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+      date: displayDate,
+      isoDate,
+      timeOfDay,
       perSecond: [...testState.perSecond],
       wordsSnapshot: testState.words.slice(0, testState.activeWordIdx + 1).map((w) => ({ ...w })),
       replayEvents: [...testState.replayEvents]
     };
+
+    if (!failed) {
+      const practiceHist = loadPracticeHistory();
+      practiceHist.unshift({
+        id: Date.now(),
+        isoDate,
+        date: displayDate,
+        timeOfDay,
+        duration: `${totalSec}s`,
+        wpm: resultObj.wpm,
+        raw: resultObj.raw,
+        acc: resultObj.acc,
+        consistency: resultObj.consistency,
+        mode: resultObj.modeDesc,
+        language: resultObj.langLabel
+      });
+      savePracticeHistory(practiceHist);
+    }
 
     if (currentUser && !failed) {
       currentUser.testsCompleted = (currentUser.testsCompleted || 0) + 1;
@@ -1393,49 +1430,6 @@
     canvas.addEventListener("mouseleave", () => tip.classList.add("hidden"));
   }
 
-  // ---------- About Histogram ----------
-  function drawAboutHistogram() {
-    const canvas = $("aboutHistogram");
-    if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const width = Math.max(280, Math.floor(rect.width));
-    const height = Math.max(160, Math.floor(rect.height));
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-
-    const ctx = canvas.getContext("2d");
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, width, height);
-
-    const cs = getComputedStyle(document.documentElement);
-    const mainColor = cs.getPropertyValue("--main-color").trim();
-    const subColor = cs.getPropertyValue("--sub-color").trim();
-    const bins = DATA.histogramBins;
-    const maxCount = Math.max(...bins.map((b) => b.count));
-
-    const pad = { top: 10, right: 12, bottom: 26, left: 12 };
-    const plotW = width - pad.left - pad.right;
-    const plotH = height - pad.top - pad.bottom;
-    const barW = plotW / bins.length;
-
-    ctx.font = `10px ${cs.getPropertyValue("--font")}`;
-    ctx.textAlign = "center";
-
-    bins.forEach((b, i) => {
-      const h = (b.count / maxCount) * plotH;
-      const x = pad.left + i * barW + 2;
-      const y = pad.top + plotH - h;
-      ctx.fillStyle = mainColor;
-      ctx.fillRect(x, y, Math.max(2, barW - 4), h);
-
-      if (i % 2 === 0) {
-        ctx.fillStyle = subColor;
-        ctx.fillText(String(b.wpm), x + (barW - 4) / 2, pad.top + plotH + 14);
-      }
-    });
-  }
-
   // ---------- Results Actions ----------
   function toggleWordsHistory() {
     const panel = $("wordsHistoryPanel");
@@ -1564,81 +1558,63 @@
     showToast("Result card PNG downloaded!");
   }
 
-  // ---------- Leaderboards ----------
-  function renderLeaderboards() {
-    const modeCard = $("lbModeCard");
-    modeCard.classList.toggle("hidden", lbState.scope === "weekly");
+  // ---------- Practice History ----------
+  function renderPracticeHistory() {
+    qsa("[data-history-date]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.historyDate === historyState.dateFilter)
+    );
+    qsa("[data-history-sort]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.historySort === historyState.sort)
+    );
 
-    qsa(".lb-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.lbScope === lbState.scope));
-    qsa(".lb-mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.lbMode === lbState.mode));
+    const nowDate = new Date();
+    const todayIso = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, "0")}-${String(nowDate.getDate()).padStart(2, "0")}`;
 
-    let key = `${lbState.scope}_${lbState.mode}`;
-    let title = `All-Time English Time ${lbState.mode} Leaderboard`;
-    if (lbState.scope === "weekly") {
-      key = "weekly_xp";
-      title = "Weekly XP Leaderboard";
-    } else if (lbState.scope === "daily") {
-      title = `Daily English Time ${lbState.mode} Leaderboard`;
-    }
-    $("lbTitle").textContent = title;
-    $("lbMetricHeader").innerHTML = lbState.scope === "weekly" ? `xp<br /><span>avg wpm</span>` : `wpm<br /><span>accuracy</span>`;
-
-    let rows = [...(DATA.leaderboardData[key] || [])];
-
-    // Inject signed-in user PB if applicable
-    if (currentUser && lbState.scope !== "weekly") {
-      const pb = currentUser.pbs[`time_${lbState.mode}`];
-      if (pb) {
-        rows.push({
-          rank: 0,
-          name: currentUser.username,
-          badge: "You",
-          wpm: pb.wpm,
-          acc: pb.acc,
-          raw: pb.wpm + 3,
-          consistency: 88,
-          date: "Today",
-          time: "Local",
-          isMe: true
-        });
-        rows.sort((a, b) => b.wpm - a.wpm);
-        rows = rows.map((r, i) => ({ ...r, rank: i + 1 }));
-      }
+    let rows = loadPracticeHistory();
+    if (historyState.dateFilter === "today") {
+      rows = rows.filter((r) => r.isoDate === todayIso);
+      $("lbTitle").textContent = "Practice History — Today";
+    } else if (historyState.dateFilter !== "all") {
+      rows = rows.filter((r) => r.isoDate === historyState.dateFilter);
+      $("lbTitle").textContent = `Practice History — ${historyState.dateFilter}`;
+    } else {
+      $("lbTitle").textContent = "Practice History — All Dates";
     }
 
-    const perPage = 8;
+    if (historyState.sort === "wpm") {
+      rows.sort((a, b) => b.wpm - a.wpm || b.acc - a.acc);
+    } else if (historyState.sort === "acc") {
+      rows.sort((a, b) => b.acc - a.acc || b.wpm - a.wpm);
+    } else {
+      rows.sort((a, b) => (b.id || 0) - (a.id || 0));
+    }
+
+    const totalCount = rows.length;
+    const avgWpm = totalCount > 0 ? Math.round(rows.reduce((s, r) => s + r.wpm, 0) / totalCount) : 0;
+    const avgAcc = totalCount > 0 ? Math.round(rows.reduce((s, r) => s + r.acc, 0) / totalCount) : 0;
+    $("lbCountdown").textContent = `${totalCount} ${totalCount === 1 ? "session" : "sessions"} · avg ${avgWpm} wpm · avg ${avgAcc}% acc`;
+
+    const perPage = 10;
     const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
-    lbState.page = Math.max(1, Math.min(lbState.page, totalPages));
-    $("lbPageNum").textContent = `# ${lbState.page}`;
+    historyState.page = Math.max(1, Math.min(historyState.page, totalPages));
+    $("lbPageNum").textContent = `# ${historyState.page}`;
 
-    const slice = rows.slice((lbState.page - 1) * perPage, lbState.page * perPage);
     const tbody = $("lbTableBody");
     tbody.innerHTML = "";
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--sub-color);padding:24px 12px;">No previous practice sessions found for this date. Complete a typing test to track your date, time, WPM, and accuracy.</td></tr>`;
+      return;
+    }
 
+    const slice = rows.slice((historyState.page - 1) * perPage, historyState.page * perPage);
     slice.forEach((row) => {
       const tr = document.createElement("tr");
-      if (row.isMe) tr.classList.add("is-me");
-      const rankDisplay =
-        row.rank === 1
-          ? `<span title="1st Place" style="color:var(--main-color)">♛</span>`
-          : String(row.rank);
-      const metricCell =
-        lbState.scope === "weekly"
-          ? `${row.xp}<span class="lb-sub">${row.wpm} wpm</span>`
-          : `${row.wpm.toFixed(1)}<span class="lb-sub">${row.acc.toFixed(2)}%</span>`;
-
       tr.innerHTML = `
-        <td>${rankDisplay}</td>
-        <td>
-          <div class="lb-user-cell">
-            <span class="lb-avatar">${row.name.charAt(0).toUpperCase()}</span>
-            <span>${escapeHtml(row.name)}</span>
-            ${row.badge ? `<span class="lb-badge">${escapeHtml(row.badge)}</span>` : ""}
-          </div>
-        </td>
-        <td>${metricCell}</td>
-        <td>${row.raw.toFixed(1)}<span class="lb-sub">${row.consistency.toFixed(1)}%</span></td>
-        <td>${row.date}<span class="lb-sub">${row.time}</span></td>
+        <td>${escapeHtml(row.date)}</td>
+        <td>${escapeHtml(row.timeOfDay)}<span class="lb-sub">${escapeHtml(row.duration)}</span></td>
+        <td><strong style="color:var(--main-color);font-weight:500;">${row.wpm}</strong><span class="lb-sub">${row.raw} raw</span></td>
+        <td>${row.acc}%<span class="lb-sub">${row.consistency}%</span></td>
+        <td>${escapeHtml(row.mode)}<span class="lb-sub">${escapeHtml(row.language)}</span></td>
       `;
       tbody.appendChild(tr);
     });
@@ -2014,9 +1990,13 @@
         sub: settings.language === id ? "active" : "",
         action: () => {
           settings.language = id;
+          if (settings.mode === "custom" || settings.mode === "zen") {
+            settings.mode = "time";
+          }
           saveSettings();
           closeCommandLine();
           restartTest();
+          showToast(`Language: ${obj.label}`);
         }
       }));
     }
@@ -2072,7 +2052,7 @@
       { label: "Toggle Key Tips", sub: settings.showKeyTips ? "show" : "hide", action: () => { settings.showKeyTips = !settings.showKeyTips; saveSettings(); applyAllVisualSettings(); closeCommandLine(); } },
       { label: "Toggle Colorful Mode", sub: settings.colorfulMode ? "on" : "off", action: () => { settings.colorfulMode = !settings.colorfulMode; saveSettings(); applyAllVisualSettings(); closeCommandLine(); } },
       { label: "Restart Test", sub: "tab + enter", action: () => { closeCommandLine(); navigateTo("test"); restartTest(); } },
-      { label: "Go to Leaderboards", sub: "page", action: () => { closeCommandLine(); navigateTo("leaderboards"); } },
+      { label: "Go to Practice History", sub: "page", action: () => { closeCommandLine(); navigateTo("leaderboards"); } },
       { label: "Go to About", sub: "page", action: () => { closeCommandLine(); navigateTo("about"); } },
       { label: "Go to Settings", sub: "page", action: () => { closeCommandLine(); navigateTo("settings"); } }
     ];
@@ -2601,31 +2581,30 @@
       drawResultsChart();
     });
 
-    // Leaderboards
-    qsa(".lb-nav-btn").forEach((btn) => {
+    // Practice History
+    qsa("[data-history-date]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        lbState.scope = btn.dataset.lbScope;
-        lbState.page = 1;
-        renderLeaderboards();
+        historyState.dateFilter = btn.dataset.historyDate;
+        historyState.page = 1;
+        $("historyDateInput").value = "";
+        renderPracticeHistory();
       });
     });
-    qsa(".lb-mode-btn").forEach((btn) => {
+    $("historyDateInput").addEventListener("change", (e) => {
+      historyState.dateFilter = e.target.value || "all";
+      historyState.page = 1;
+      renderPracticeHistory();
+    });
+    qsa("[data-history-sort]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        lbState.mode = btn.dataset.lbMode;
-        lbState.page = 1;
-        renderLeaderboards();
+        historyState.sort = btn.dataset.historySort;
+        historyState.page = 1;
+        renderPracticeHistory();
       });
     });
-    $("lbTopBtn").addEventListener("click", () => { lbState.page = 1; renderLeaderboards(); });
-    $("lbPrevBtn").addEventListener("click", () => { if (lbState.page > 1) { lbState.page--; renderLeaderboards(); } });
-    $("lbNextBtn").addEventListener("click", () => { lbState.page++; renderLeaderboards(); });
-
-    setInterval(() => {
-      lbState.countdownSec = lbState.countdownSec > 0 ? lbState.countdownSec - 1 : 900;
-      const m = String(Math.floor(lbState.countdownSec / 60)).padStart(2, "0");
-      const s = String(lbState.countdownSec % 60).padStart(2, "0");
-      $("lbCountdown").textContent = `Next update in: ${m}:${s}`;
-    }, 1000);
+    $("lbTopBtn").addEventListener("click", () => { historyState.page = 1; renderPracticeHistory(); });
+    $("lbPrevBtn").addEventListener("click", () => { if (historyState.page > 1) { historyState.page--; renderPracticeHistory(); } });
+    $("lbNextBtn").addEventListener("click", () => { historyState.page++; renderPracticeHistory(); });
 
     // Settings Page
     qsa(".settings-tab").forEach((tab) => {
@@ -2666,6 +2645,7 @@
     });
 
     $("clearHistoryBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_PRACTICE_HISTORY);
       if (currentUser) {
         currentUser.history = [];
         currentUser.pbs = {};
@@ -2675,6 +2655,7 @@
         currentUser.timeTypingSec = 0;
         saveCurrentUser();
       }
+      if (currentRoute === "leaderboards") renderPracticeHistory();
       showToast("Local history and personal bests cleared");
     });
 
@@ -2725,7 +2706,6 @@
     window.addEventListener("resize", () => {
       if (currentRoute === "test" && !testState.finished) updateCaret();
       if (currentRoute === "test" && testState.finished) drawResultsChart();
-      if (currentRoute === "about") drawAboutHistogram();
     });
   }
 

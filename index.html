@@ -46,8 +46,8 @@
         <button type="button" class="nav-btn active" data-route="test" aria-label="Start typing test" title="Test">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
         </button>
-        <button type="button" class="nav-btn" data-route="leaderboards" aria-label="Leaderboards" title="Leaderboards">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+        <button type="button" class="nav-btn" data-route="leaderboards" aria-label="Practice History" title="Practice History">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
         </button>
         <button type="button" class="nav-btn" data-route="about" aria-label="About" title="About">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
@@ -286,30 +286,29 @@
         </div>
       </section>
 
-      <!-- PAGE: LEADERBOARDS -->
+      <!-- PAGE: PRACTICE HISTORY -->
       <section id="page-leaderboards" class="page hidden">
         <div class="lb-layout">
           <aside class="lb-sidebar">
             <div class="lb-card">
-              <button type="button" class="lb-nav-btn active" data-lb-scope="alltime">all-time english</button>
-              <button type="button" class="lb-nav-btn" data-lb-scope="weekly">weekly xp</button>
-              <button type="button" class="lb-nav-btn" data-lb-scope="daily">daily</button>
+              <button type="button" class="lb-nav-btn active" data-history-date="all">all dates</button>
+              <button type="button" class="lb-nav-btn" data-history-date="today">today</button>
+              <input type="date" id="historyDateInput" class="modal-input" aria-label="Filter practice by date" style="margin-top:4px;font-size:0.8rem;padding:7px 10px;" />
             </div>
             <div class="lb-card" id="lbModeCard">
-              <button type="button" class="lb-mode-btn active" data-lb-mode="15">time 15</button>
-              <button type="button" class="lb-mode-btn" data-lb-mode="60">time 60</button>
+              <button type="button" class="lb-mode-btn active" data-history-sort="newest">newest first</button>
+              <button type="button" class="lb-mode-btn" data-history-sort="wpm">highest wpm</button>
+              <button type="button" class="lb-mode-btn" data-history-sort="acc">highest accuracy</button>
             </div>
           </aside>
 
           <div class="lb-main">
             <div class="lb-header">
-              <h2 id="lbTitle">All-Time English Time 15 Leaderboard</h2>
+              <h2 id="lbTitle">Practice History</h2>
               <div class="lb-meta-row">
-                <span id="lbCountdown">Next update in: 14:52</span>
+                <span id="lbCountdown">0 sessions · avg 0 wpm · avg 0% acc</span>
                 <div class="lb-pagination">
-                  <button type="button" class="lb-page-btn" id="lbTopBtn" title="Jump to top">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>
-                  </button>
+                  <button type="button" class="lb-page-btn" id="lbTopBtn" title="First page">&laquo;</button>
                   <button type="button" class="lb-page-btn" id="lbPrevBtn" title="Previous page">&lt;</button>
                   <span class="lb-page-num" id="lbPageNum"># 1</span>
                   <button type="button" class="lb-page-btn" id="lbNextBtn" title="Next page">&gt;</button>
@@ -320,11 +319,11 @@
               <table class="lb-table">
                 <thead>
                   <tr>
-                    <th>#</th>
-                    <th>name</th>
-                    <th id="lbMetricHeader">wpm<br /><span>accuracy</span></th>
-                    <th>raw<br /><span>consistency</span></th>
                     <th>date</th>
+                    <th>time<br /><span>duration</span></th>
+                    <th>wpm<br /><span>raw</span></th>
+                    <th>accuracy<br /><span>consistency</span></th>
+                    <th>mode<br /><span>language</span></th>
                   </tr>
                 </thead>
                 <tbody id="lbTableBody"></tbody>
@@ -338,42 +337,18 @@
       <section id="page-about" class="page hidden">
         <div class="about-container">
           <div class="about-hero">
-            <p class="about-created">Created with love by <span class="text-main">Miodec</span>.</p>
-            <p class="about-sub">Supported and expanded by many awesome people.</p>
-            <p class="about-sub">Launched on 15th of May, 2020.</p>
-          </div>
-
-          <div class="about-global-stats">
-            <div class="about-stat-box">
-              <div class="about-stat-label">total tests started</div>
-              <div class="about-stat-num">1.48B</div>
-            </div>
-            <div class="about-stat-box">
-              <div class="about-stat-label">total typing time</div>
-              <div class="about-stat-num">2,418y</div>
-            </div>
-            <div class="about-stat-box">
-              <div class="about-stat-label">total tests completed</div>
-              <div class="about-stat-num">692M</div>
-            </div>
-          </div>
-
-          <div class="about-histogram-section">
-            <div class="about-hist-caption">distribution of time 60 leaderboard results (wpm)</div>
-            <div class="about-hist-canvas-wrap">
-              <canvas id="aboutHistogram"></canvas>
-            </div>
+            <p class="about-created">Created by <span class="text-main">RITIK SINGH</span>.</p>
           </div>
 
           <div class="about-sections">
             <article class="about-section">
               <h2>about</h2>
-              <p>TypeRush is a minimalistic and customizable typing test. It features many test modes, an account system to save your typing speed history, and user-configurable features such as themes, sounds, a smooth caret, and more. TypeRush attempts to emulate the experience of natural keyboard typing during a typing test, by unobtrusively presenting the prompts and displaying typed characters in-place, providing straightforward, real-time feedback on typos, speed, and accuracy.</p>
+              <p>TypeRush is a minimalistic and customizable typing test. It features many test modes, local practice history tracking, and user-configurable features such as themes, sounds, a smooth caret, and more. TypeRush attempts to emulate the experience of natural keyboard typing during a typing test, by unobtrusively presenting the prompts and displaying typed characters in-place, providing straightforward, real-time feedback on typos, speed, and accuracy.</p>
             </article>
 
             <article class="about-section">
               <h3>word set</h3>
-              <p>By default, this website uses the most common 200 words in the English language to generate its tests. You can change to an expanded set (1000 most common words) or programming language sets in the language menu.</p>
+              <p>By default, this website uses the most common 200 words in the English language to generate its tests. You can change to an expanded set (1000 most common words), other languages, or programming language sets in the language menu.</p>
             </article>
 
             <article class="about-section">
@@ -393,29 +368,13 @@
             </article>
 
             <article class="about-section">
-              <h3>results screen</h3>
-              <p>After completing a test you will be able to see your wpm, raw wpm, accuracy, character stats, test length, leaderboards info and test info. Hover over the graph to inspect your second-by-second speed and error distribution, or toggle words history and replay.</p>
-            </article>
-
-            <article class="about-section">
               <h3>support &amp; contact</h3>
-              <p>If you enjoy using TypeRush, you can support ongoing development or reach out through the community channels below.</p>
+              <p>If you enjoy using TypeRush, you can reach out or explore the project links below.</p>
               <div class="about-btn-row">
                 <button type="button" class="about-pill-btn" data-info-modal="support">support TypeRush</button>
                 <button type="button" class="about-pill-btn" data-info-modal="contact">contact</button>
                 <button type="button" class="about-pill-btn" data-info-modal="github">github</button>
                 <button type="button" class="about-pill-btn" data-info-modal="discord">discord</button>
-              </div>
-            </article>
-
-            <article class="about-section">
-              <h3>credits &amp; contributors</h3>
-              <div class="credits-grid">
-                <div class="credit-item"><span class="credit-name">Miodec</span><span class="credit-role">Creator &amp; Lead Dev</span></div>
-                <div class="credit-item"><span class="credit-name">Fehmer</span><span class="credit-role">Core Maintainer</span></div>
-                <div class="credit-item"><span class="credit-name">Refekt</span><span class="credit-role">Backend &amp; Tooling</span></div>
-                <div class="credit-item"><span class="credit-name">Octahedron</span><span class="credit-role">Theme &amp; Word Lists</span></div>
-                <div class="credit-item"><span class="credit-name">Community</span><span class="credit-role">250+ Open Source Contributors</span></div>
               </div>
             </article>
           </div>
