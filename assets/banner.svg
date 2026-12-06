@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26282b"/>
+      <stop offset="50%" stop-color="#323437"/>
+      <stop offset="100%" stop-color="#2c2e31"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2b714"/>
+      <stop offset="50%" stop-color="#f5d142"/>
+      <stop offset="100%" stop-color="#e2b714"/>
+    </linearGradient>
+    <clipPath id="typeReveal">
+      <rect x="275" y="168" width="0" height="44">
+        <animate attributeName="width" values="0;640;640;0" keyTimes="0;0.48;0.88;1" dur="5.5s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="17" stroke="#3e4146" stroke-width="2"/>
+
+  <!-- Subtle Keyboard Grid Accent -->
+  <g opacity="0.08" stroke="#d1d0c5" stroke-width="1.5">
+    <rect x="44" y="42" width="44" height="44" rx="8"/>
+    <rect x="98" y="42" width="44" height="44" rx="8"/>
+    <rect x="152" y="42" width="44" height="44" rx="8"/>
+    <rect x="44" y="96" width="58" height="44" rx="8"/>
+    <rect x="112" y="96" width="44" height="44" rx="8"/>
+    <rect x="1004" y="180" width="44" height="44" rx="8"/>
+    <rect x="1058" y="180" width="44" height="44" rx="8"/>
+    <rect x="1112" y="180" width="44" height="44" rx="8"/>
+    <rect x="1028" y="234" width="128" height="44" rx="8"/>
+  </g>
+
+  <!-- Animated Speed Streaks Left -->
+  <g>
+    <rect x="120" y="96" width="58" height="10" rx="5" fill="#d1d0c5" opacity="0.85">
+      <animate attributeName="x" values="120;136;120" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="96" y="122" width="84" height="10" rx="5" fill="#e2b714">
+      <animate attributeName="x" values="96;118;96" dur="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="132" y="148" width="48" height="10" rx="5" fill="#d1d0c5" opacity="0.75">
+      <animate attributeName="x" values="132;148;132" dur="2.1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- TypeRush Keycap Icon Mark -->
+  <g transform="translate(205, 68)">
+    <rect x="0" y="0" width="106" height="106" rx="22" fill="#26282b" stroke="#e2b714" stroke-width="3.5"/>
+    <rect x="8" y="7" width="90" height="86" rx="16" fill="#323437" stroke="#45484d" stroke-width="1.5"/>
+    <path d="M22 36h18M31 36v32" stroke="#e2b714" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M51 68V36h13a10 10 0 0 1 0 20H51M62 56l12 12" stroke="#e2b714" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="40" y="80" width="26" height="4.5" rx="2.25" fill="#e2b714"/>
+  </g>
+
+  <!-- Brand Title -->
+  <text x="342" y="142" font-family="'Segoe UI', 'Lexend Deca', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#d1d0c5">
+    Type<tspan fill="url(#goldGrad)">Rush</tspan>
+  </text>
+
+  <!-- Animated Typing Tagline -->
+  <g transform="translate(68, 22)">
+    <text x="275" y="196" font-family="'Consolas', 'Roboto Mono', monospace" font-size="23" fill="#646669">
+      Test Your Speed. Master Every Keystroke.
+    </text>
+    <g clip-path="url(#typeReveal)">
+      <text x="275" y="196" font-family="'Consolas', 'Roboto Mono', monospace" font-size="23" fill="#e2b714">
+        Test Your Speed. Master Every Keystroke.
+      </text>
+    </g>
+    <!-- Blinking & Moving Caret -->
+    <rect x="275" y="174" width="3" height="28" rx="1.5" fill="#e2b714">
+      <animate attributeName="x" values="275;845;845;275" keyTimes="0;0.48;0.88;1" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;1" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Bottom Pill Indicators -->
+  <g transform="translate(342, 248)" font-family="'Consolas', 'Roboto Mono', monospace" font-size="13">
+    <rect x="0" y="0" width="112" height="28" rx="6" fill="#2c2e31" stroke="#3e4146"/>
+    <text x="56" y="18" text-anchor="middle" fill="#e2b714">WPM &amp; ACC</text>
+
+    <rect x="124" y="0" width="124" height="28" rx="6" fill="#2c2e31" stroke="#3e4146"/>
+    <text x="186" y="18" text-anchor="middle" fill="#d1d0c5">23+ THEMES</text>
+
+    <rect x="260" y="0" width="144" height="28" rx="6" fill="#2c2e31" stroke="#3e4146"/>
+    <text x="332" y="18" text-anchor="middle" fill="#d1d0c5">OFFLINE DESKTOP</text>
+
+    <rect x="416" y="0" width="136" height="28" rx="6" fill="#2c2e31" stroke="#3e4146"/>
+    <text x="484" y="18" text-anchor="middle" fill="#d1d0c5">ZERO BACKEND</text>
+  </g>
+</svg>

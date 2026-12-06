@@ -1,0 +1,56 @@
+{
+  "name": "typerush",
+  "productName": "TypeRush",
+  "version": "1.0.0",
+  "description": "TypeRush - A minimalistic, customizable typing speed test desktop application",
+  "main": "main.js",
+  "author": "Ritik Singh",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "node -e \"const fs=require('fs'),path=require('path'),os=require('os'),{execFileSync}=require('child_process');const tmp=path.join(os.tmpdir(),'typerush-dist-'+Date.now());const eb=path.join(process.cwd(),'node_modules','.bin',process.platform==='win32'?'electron-builder.cmd':'electron-builder');execFileSync(eb,['--win','nsis','-c.directories.output='+tmp],{stdio:'inherit',shell:true});fs.mkdirSync('dist',{recursive:true});for(const f of fs.readdirSync(tmp)){if(f.endsWith('.exe')||f.endsWith('.blockmap')||f==='latest.yml'){fs.copyFileSync(path.join(tmp,f),path.join('dist',f));}}fs.rmSync(tmp,{recursive:true,force:true});\""
+  },
+  "build": {
+    "appId": "com.ritiksingh.typerush",
+    "productName": "TypeRush",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "style.css",
+      "script.js",
+      "assets/**/*",
+      "!assets/*.tmp"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TypeRush",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

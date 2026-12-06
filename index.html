@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" class="darkMode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeRush</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Lexend+Deca:wght@400;500&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="darkMode">
+  <!-- Top Merch / Announcement Banner -->
+  <div id="topBanner" class="top-banner" role="region" aria-label="Announcement banner">
+    <div class="top-banner-inner">
+      <span class="top-banner-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
+      </span>
+      <span class="top-banner-text">Check out our merch store! <button type="button" id="bannerLinkBtn" class="banner-link-btn">typerush.store</button></span>
+    </div>
+    <button type="button" id="closeBannerBtn" class="top-banner-close" aria-label="Dismiss banner">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+
+  <div id="app" class="content-grid">
+    <!-- Header / Navbar -->
+    <header id="header">
+      <a href="#/" id="logoLink" class="logo-link" aria-label="TypeRush home">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 30" width="38" height="28" fill="none">
+            <rect x="2" y="2.5" width="36" height="25" rx="5.5" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M7.5 11h4.2M6.5 15h5.2M7.5 19h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14.5 9.5h8.2M18.6 9.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24.8 20.5v-11h4.4a3.1 3.1 0 0 1 0 6.2h-4.4M28.4 15.7l3.4 4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-top">type fast</span>
+          <h1 class="logo-bottom">TypeRush</h1>
+        </span>
+      </a>
+
+      <nav class="nav-left" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-route="test" aria-label="Start typing test" title="Test">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+        </button>
+        <button type="button" class="nav-btn" data-route="leaderboards" aria-label="Leaderboards" title="Leaderboards">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+        </button>
+        <button type="button" class="nav-btn" data-route="about" aria-label="About" title="About">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        </button>
+        <button type="button" class="nav-btn" data-route="settings" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" id="notificationsBtn" class="nav-btn" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span id="notifDot" class="notif-dot hidden"></span>
+        </button>
+        <div class="account-menu-wrap">
+          <button type="button" id="accountBtn" class="nav-btn account-btn" data-route="login" aria-label="Account" title="Account">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span id="accountLabel" class="account-label hidden"></span>
+            <span id="accountLevel" class="account-level hidden"></span>
+          </button>
+          <div id="accountDropdown" class="account-dropdown hidden">
+            <button type="button" class="dropdown-item" data-account-action="profile">User Profile</button>
+            <button type="button" class="dropdown-item" data-account-action="settings">Account Settings</button>
+            <button type="button" class="dropdown-item danger" data-account-action="logout">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+      <!-- PAGE: TEST -->
+      <section id="page-test" class="page active">
+        <!-- Desktop Test Config Bar -->
+        <div id="testConfigWrapper">
+          <div id="testConfig">
+            <div class="config-group" id="configModifiers">
+              <button type="button" class="text-btn" id="btnPunctuation" data-toggle="punctuation">
+                <span class="config-symbol">@</span> punctuation
+              </button>
+              <button type="button" class="text-btn" id="btnNumbers" data-toggle="numbers">
+                <span class="config-symbol">#</span> numbers
+              </button>
+            </div>
+            <div class="config-spacer" id="spacerLeft"></div>
+            <div class="config-group" id="configModes">
+              <button type="button" class="text-btn active" data-mode="time">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                time
+              </button>
+              <button type="button" class="text-btn" data-mode="words">
+                <span class="config-symbol">A</span> words
+              </button>
+              <button type="button" class="text-btn" data-mode="quote">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                quote
+              </button>
+              <button type="button" class="text-btn" data-mode="zen">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 3L4 9v12h16V9l-8-6zm0 2.5L18 10v9H6v-9l6-4.5z"/></svg>
+                zen
+              </button>
+              <button type="button" class="text-btn" data-mode="custom">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                custom
+              </button>
+            </div>
+            <div class="config-spacer" id="spacerRight"></div>
+            <div class="config-group" id="configSubOptions"></div>
+          </div>
+
+          <button type="button" id="shareConfigBtn" class="share-config-btn" title="Share test config" aria-label="Share test config">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile Config Trigger -->
+        <div id="mobileTestConfigWrap">
+          <button type="button" id="mobileTestConfigBtn" class="mobile-config-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            test settings
+          </button>
+        </div>
+
+        <!-- Typing Test Area -->
+        <div id="typingTest">
+          <div id="testMetaBar">
+            <div id="capsLockWarning" class="caps-warning hidden">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              Caps Lock
+            </div>
+            <div class="meta-pills">
+              <button type="button" id="languageBtn" class="meta-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <span id="languageLabel">english</span>
+              </button>
+              <button type="button" id="difficultyBadge" class="meta-btn hidden">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span id="difficultyLabel">expert</span>
+              </button>
+              <span id="zenHint" class="zen-hint hidden">
+                <kbd>shift</kbd> + <kbd>enter</kbd> to finish zen
+              </span>
+            </div>
+          </div>
+
+          <div id="liveStatsRow">
+            <div id="liveStatsMini">30</div>
+            <div id="liveWpmInline" class="live-extra hidden">0 wpm</div>
+            <div id="liveAccInline" class="live-extra hidden">100%</div>
+          </div>
+
+          <div id="wordsWrapper" tabindex="0">
+            <input id="wordsInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" />
+            <div id="outOfFocusOverlay" class="out-of-focus hidden">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 1.07V9h7c0-4.08-3.05-7.44-7-7.93zM4 15c0 4.42 3.58 8 8 8s8-3.58 8-8v-4H4v4zm7-13.93C7.05 1.56 4 4.92 4 9h7V1.07z"/></svg>
+              <span>Click here or press any key to focus</span>
+            </div>
+            <div id="caret" class="caret-default"></div>
+            <div id="words"></div>
+          </div>
+
+          <div id="quoteAuthorBar" class="quote-author-bar hidden"></div>
+
+          <div class="restart-wrap">
+            <button type="button" id="restartTestButton" aria-label="Restart test" title="Restart test">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="result" class="hidden">
+          <div class="result-top-grid">
+            <div class="result-stats-left">
+              <div class="result-group">
+                <div class="result-label">wpm</div>
+                <div class="result-value" id="resWpm">0</div>
+              </div>
+              <div class="result-group">
+                <div class="result-label">acc</div>
+                <div class="result-value" id="resAcc">0%</div>
+              </div>
+            </div>
+
+            <div class="result-chart-wrap">
+              <div class="chart-canvas-box">
+                <canvas id="wpmChart"></canvas>
+                <div id="chartTooltip" class="chart-tooltip hidden"></div>
+              </div>
+              <div class="chart-controls">
+                <button type="button" class="chart-toggle active" data-series="raw">raw</button>
+                <button type="button" class="chart-toggle active" data-series="burst">burst</button>
+                <button type="button" class="chart-toggle active" data-series="errors">errors</button>
+                <button type="button" class="chart-toggle" id="chartScaleBtn">scale: zero</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-bottom-stats">
+            <div class="stat-col">
+              <div class="stat-title">test type</div>
+              <div class="stat-val small" id="resTestType">time 30<br />english</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-title">other</div>
+              <div class="stat-val small" id="resOther">-</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-title">raw</div>
+              <div class="stat-val" id="resRaw">0</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-title">characters</div>
+              <div class="stat-val" id="resChars" title="correct/incorrect/extra/missed">0/0/0/0</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-title">consistency</div>
+              <div class="stat-val" id="resConsistency">0%</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-title">time</div>
+              <div class="stat-val" id="resTime">0s</div>
+              <div class="stat-sub" id="resSessionTime">00:00:00 session</div>
+            </div>
+          </div>
+
+          <div id="resultSignInNotice" class="result-signin-notice">
+            <button type="button" id="resultSignInLink" class="inline-link">Sign in</button> to save your result
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="result-action-btn" id="resNextBtn" title="Next test" aria-label="Next test">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            </button>
+            <button type="button" class="result-action-btn" id="resRepeatBtn" title="Repeat test" aria-label="Repeat test">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+            <button type="button" class="result-action-btn" id="resPracticeBtn" title="Practice missed words" aria-label="Practice missed words">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            </button>
+            <button type="button" class="result-action-btn" id="resHistoryBtn" title="Toggle words history" aria-label="Toggle words history">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <button type="button" class="result-action-btn" id="resReplayBtn" title="Watch replay" aria-label="Watch replay">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+            </button>
+            <button type="button" class="result-action-btn" id="resScreenshotBtn" title="Save screenshot PNG" aria-label="Save screenshot PNG">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            </button>
+          </div>
+
+          <div id="wordsHistoryPanel" class="words-history-panel hidden">
+            <div class="history-header">
+              <span>input history</span>
+              <span class="history-legend">correct / incorrect / extra</span>
+            </div>
+            <div id="wordsHistoryList" class="history-words-list"></div>
+          </div>
+
+          <div id="replayPanel" class="replay-panel hidden">
+            <div class="replay-header">
+              <span>test replay</span>
+              <div class="replay-controls">
+                <button type="button" id="replayPlayBtn" class="small-pill-btn">play</button>
+                <span id="replayProgress">0.0s</span>
+              </div>
+            </div>
+            <div id="replayWords" class="replay-words"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Keybind Hints -->
+        <div id="keyTips">
+          <div class="key-tip"><kbd>tab</kbd> + <kbd>enter</kbd> - restart test</div>
+          <div class="key-tip"><kbd>esc</kbd> or <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>p</kbd> - command line</div>
+        </div>
+      </section>
+
+      <!-- PAGE: LEADERBOARDS -->
+      <section id="page-leaderboards" class="page hidden">
+        <div class="lb-layout">
+          <aside class="lb-sidebar">
+            <div class="lb-card">
+              <button type="button" class="lb-nav-btn active" data-lb-scope="alltime">all-time english</button>
+              <button type="button" class="lb-nav-btn" data-lb-scope="weekly">weekly xp</button>
+              <button type="button" class="lb-nav-btn" data-lb-scope="daily">daily</button>
+            </div>
+            <div class="lb-card" id="lbModeCard">
+              <button type="button" class="lb-mode-btn active" data-lb-mode="15">time 15</button>
+              <button type="button" class="lb-mode-btn" data-lb-mode="60">time 60</button>
+            </div>
+          </aside>
+
+          <div class="lb-main">
+            <div class="lb-header">
+              <h2 id="lbTitle">All-Time English Time 15 Leaderboard</h2>
+              <div class="lb-meta-row">
+                <span id="lbCountdown">Next update in: 14:52</span>
+                <div class="lb-pagination">
+                  <button type="button" class="lb-page-btn" id="lbTopBtn" title="Jump to top">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>
+                  </button>
+                  <button type="button" class="lb-page-btn" id="lbPrevBtn" title="Previous page">&lt;</button>
+                  <span class="lb-page-num" id="lbPageNum"># 1</span>
+                  <button type="button" class="lb-page-btn" id="lbNextBtn" title="Next page">&gt;</button>
+                </div>
+              </div>
+            </div>
+            <div class="lb-table-wrap">
+              <table class="lb-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>name</th>
+                    <th id="lbMetricHeader">wpm<br /><span>accuracy</span></th>
+                    <th>raw<br /><span>consistency</span></th>
+                    <th>date</th>
+                  </tr>
+                </thead>
+                <tbody id="lbTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: ABOUT -->
+      <section id="page-about" class="page hidden">
+        <div class="about-container">
+          <div class="about-hero">
+            <p class="about-created">Created with love by <span class="text-main">Miodec</span>.</p>
+            <p class="about-sub">Supported and expanded by many awesome people.</p>
+            <p class="about-sub">Launched on 15th of May, 2020.</p>
+          </div>
+
+          <div class="about-global-stats">
+            <div class="about-stat-box">
+              <div class="about-stat-label">total tests started</div>
+              <div class="about-stat-num">1.48B</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-label">total typing time</div>
+              <div class="about-stat-num">2,418y</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-label">total tests completed</div>
+              <div class="about-stat-num">692M</div>
+            </div>
+          </div>
+
+          <div class="about-histogram-section">
+            <div class="about-hist-caption">distribution of time 60 leaderboard results (wpm)</div>
+            <div class="about-hist-canvas-wrap">
+              <canvas id="aboutHistogram"></canvas>
+            </div>
+          </div>
+
+          <div class="about-sections">
+            <article class="about-section">
+              <h2>about</h2>
+              <p>TypeRush is a minimalistic and customizable typing test. It features many test modes, an account system to save your typing speed history, and user-configurable features such as themes, sounds, a smooth caret, and more. TypeRush attempts to emulate the experience of natural keyboard typing during a typing test, by unobtrusively presenting the prompts and displaying typed characters in-place, providing straightforward, real-time feedback on typos, speed, and accuracy.</p>
+            </article>
+
+            <article class="about-section">
+              <h3>word set</h3>
+              <p>By default, this website uses the most common 200 words in the English language to generate its tests. You can change to an expanded set (1000 most common words) or programming language sets in the language menu.</p>
+            </article>
+
+            <article class="about-section">
+              <h3>keybinds</h3>
+              <p>You can use <kbd>tab</kbd> and <kbd>enter</kbd> (or just <kbd>tab</kbd> if you have quick tab mode enabled) to restart the typing test. Open the command line by pressing <kbd>ctrl/cmd</kbd> + <kbd>shift</kbd> + <kbd>p</kbd> or <kbd>esc</kbd> — there you can access all the functionality you need without touching your mouse.</p>
+            </article>
+
+            <article class="about-section">
+              <h3>stats</h3>
+              <ul class="about-list">
+                <li><strong>wpm</strong> - total amount of characters in the correctly typed words (including spaces), divided by 5 and normalised to 60 seconds.</li>
+                <li><strong>raw wpm</strong> - calculated just like wpm, but also includes incorrect words.</li>
+                <li><strong>acc</strong> - percentage of correctly pressed keys.</li>
+                <li><strong>char</strong> - correct characters / incorrect characters / extra characters / missed characters.</li>
+                <li><strong>consistency</strong> - based on the variance of your raw wpm. Closer to 100% is better.</li>
+              </ul>
+            </article>
+
+            <article class="about-section">
+              <h3>results screen</h3>
+              <p>After completing a test you will be able to see your wpm, raw wpm, accuracy, character stats, test length, leaderboards info and test info. Hover over the graph to inspect your second-by-second speed and error distribution, or toggle words history and replay.</p>
+            </article>
+
+            <article class="about-section">
+              <h3>support &amp; contact</h3>
+              <p>If you enjoy using TypeRush, you can support ongoing development or reach out through the community channels below.</p>
+              <div class="about-btn-row">
+                <button type="button" class="about-pill-btn" data-info-modal="support">support TypeRush</button>
+                <button type="button" class="about-pill-btn" data-info-modal="contact">contact</button>
+                <button type="button" class="about-pill-btn" data-info-modal="github">github</button>
+                <button type="button" class="about-pill-btn" data-info-modal="discord">discord</button>
+              </div>
+            </article>
+
+            <article class="about-section">
+              <h3>credits &amp; contributors</h3>
+              <div class="credits-grid">
+                <div class="credit-item"><span class="credit-name">Miodec</span><span class="credit-role">Creator &amp; Lead Dev</span></div>
+                <div class="credit-item"><span class="credit-name">Fehmer</span><span class="credit-role">Core Maintainer</span></div>
+                <div class="credit-item"><span class="credit-name">Refekt</span><span class="credit-role">Backend &amp; Tooling</span></div>
+                <div class="credit-item"><span class="credit-name">Octahedron</span><span class="credit-role">Theme &amp; Word Lists</span></div>
+                <div class="credit-item"><span class="credit-name">Community</span><span class="credit-role">250+ Open Source Contributors</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: SETTINGS -->
+      <section id="page-settings" class="page hidden">
+        <div class="settings-container">
+          <div class="settings-subnav" id="settingsSubnav">
+            <button type="button" class="settings-tab active" data-settings-jump="behavior">behavior</button>
+            <button type="button" class="settings-tab" data-settings-jump="input">input</button>
+            <button type="button" class="settings-tab" data-settings-jump="sound">sound</button>
+            <button type="button" class="settings-tab" data-settings-jump="caret">caret</button>
+            <button type="button" class="settings-tab" data-settings-jump="appearance">appearance</button>
+            <button type="button" class="settings-tab" data-settings-jump="theme">theme</button>
+            <button type="button" class="settings-tab" data-settings-jump="hide elements">hide elements</button>
+            <button type="button" class="settings-tab" data-settings-jump="danger zone">danger zone</button>
+          </div>
+
+          <div class="settings-tip">
+            tip: You can also change all these settings quickly using the command line (<kbd>esc</kbd> or <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>p</kbd>)
+          </div>
+
+          <div class="settings-search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="settingsSearchInput" placeholder="search settings" autocomplete="off" />
+          </div>
+
+          <div id="settingsGroupsContainer"></div>
+
+          <!-- Theme Grid Section -->
+          <div class="settings-group" id="settings-group-theme-grid" data-group="theme">
+            <div class="settings-group-header">
+              <span>theme presets</span>
+              <button type="button" id="toggleCustomThemeBtn" class="small-pill-btn">custom theme editor</button>
+            </div>
+            <div id="customThemeEditor" class="custom-theme-editor hidden">
+              <div class="custom-theme-grid">
+                <label>bg <input type="color" data-custom-var="bg" value="#323437" /></label>
+                <label>main <input type="color" data-custom-var="main" value="#e2b714" /></label>
+                <label>caret <input type="color" data-custom-var="caret" value="#e2b714" /></label>
+                <label>sub <input type="color" data-custom-var="sub" value="#646669" /></label>
+                <label>sub-alt <input type="color" data-custom-var="subAlt" value="#2c2e31" /></label>
+                <label>text <input type="color" data-custom-var="text" value="#d1d0c5" /></label>
+                <label>error <input type="color" data-custom-var="error" value="#ca4754" /></label>
+              </div>
+              <div class="custom-theme-actions">
+                <button type="button" id="applyCustomThemeBtn" class="accent-btn">apply custom theme</button>
+              </div>
+            </div>
+            <div id="themeGrid" class="theme-grid"></div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="settings-group" id="settings-group-danger" data-group="danger zone">
+            <div class="settings-group-header danger-header">
+              <span>danger zone</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <h3>reset settings</h3>
+                <p>Resets all your local settings back to factory defaults (serika dark, time 30, etc.).</p>
+              </div>
+              <div class="setting-controls">
+                <button type="button" id="resetSettingsBtn" class="danger-btn">reset settings</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <h3>clear local history &amp; personal bests</h3>
+                <p>Deletes your locally stored test history and personal best records from this browser.</p>
+              </div>
+              <div class="setting-controls">
+                <button type="button" id="clearHistoryBtn" class="danger-btn">clear history</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: LOGIN / REGISTER -->
+      <section id="page-login" class="page hidden">
+        <div class="auth-layout">
+          <form id="registerForm" class="auth-col" novalidate>
+            <h2 class="auth-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              register
+            </h2>
+            <div class="input-wrap">
+              <input type="text" id="regUsername" placeholder="username" autocomplete="username" required />
+            </div>
+            <div class="input-wrap">
+              <input type="email" id="regEmail" placeholder="email" autocomplete="email" required />
+            </div>
+            <div class="input-wrap">
+              <input type="email" id="regVerifyEmail" placeholder="verify email" autocomplete="email" required />
+            </div>
+            <div class="input-wrap has-eye">
+              <input type="password" id="regPassword" placeholder="password" autocomplete="new-password" required />
+              <button type="button" class="toggle-pw-btn" data-target="regPassword" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+            <div class="input-wrap has-eye">
+              <input type="password" id="regVerifyPassword" placeholder="verify password" autocomplete="new-password" required />
+              <button type="button" class="toggle-pw-btn" data-target="regVerifyPassword" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+            <div id="regError" class="auth-error hidden"></div>
+            <button type="submit" class="auth-submit-btn">sign up</button>
+          </form>
+
+          <form id="loginForm" class="auth-col" novalidate>
+            <h2 class="auth-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
+              login
+            </h2>
+            <div class="oauth-row">
+              <button type="button" class="oauth-btn" data-oauth="Google">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+                Google
+              </button>
+              <button type="button" class="oauth-btn" data-oauth="GitHub">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+                GitHub
+              </button>
+            </div>
+            <div class="auth-or"><span>or</span></div>
+            <div class="input-wrap">
+              <input type="email" id="loginEmail" placeholder="email" autocomplete="email" required />
+            </div>
+            <div class="input-wrap has-eye">
+              <input type="password" id="loginPassword" placeholder="password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw-btn" data-target="loginPassword" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </button>
+            </div>
+            <label class="remember-row">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>remember me</span>
+            </label>
+            <div id="loginError" class="auth-error hidden"></div>
+            <button type="submit" class="auth-submit-btn">sign in</button>
+            <button type="button" id="forgotPasswordBtn" class="forgot-link">forgot password?</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PAGE: ACCOUNT PROFILE -->
+      <section id="page-account" class="page hidden">
+        <div class="account-page-wrap">
+          <div class="profile-card">
+            <div class="profile-left">
+              <div class="profile-avatar" id="profileAvatar">M</div>
+              <div>
+                <h2 id="profileName">typist</h2>
+                <div class="profile-joined" id="profileJoined">Joined today · Local Profile</div>
+                <div class="profile-xp-bar-wrap">
+                  <span class="lvl-badge" id="profileLevel">lvl 1</span>
+                  <div class="xp-bar"><div class="xp-fill" id="profileXpFill"></div></div>
+                  <span class="xp-text" id="profileXpText">0 / 100 xp</span>
+                </div>
+              </div>
+            </div>
+            <div class="profile-counters">
+              <div><span class="pc-label">tests started</span><strong id="profStarted">0</strong></div>
+              <div><span class="pc-label">tests completed</span><strong id="profCompleted">0</strong></div>
+              <div><span class="pc-label">time typing</span><strong id="profTime">00:00:00</strong></div>
+            </div>
+          </div>
+
+          <div class="pb-grid-wrap">
+            <div class="pb-card">
+              <div class="pb-card-head">time personal bests</div>
+              <div class="pb-items" id="pbTimeGrid"></div>
+            </div>
+            <div class="pb-card">
+              <div class="pb-card-head">words personal bests</div>
+              <div class="pb-items" id="pbWordsGrid"></div>
+            </div>
+          </div>
+
+          <div class="recent-tests-card">
+            <div class="recent-head">
+              <h3>recent tests</h3>
+              <button type="button" id="accountSignOutBtn" class="small-pill-btn">sign out</button>
+            </div>
+            <div class="lb-table-wrap">
+              <table class="lb-table">
+                <thead>
+                  <tr>
+                    <th>wpm</th>
+                    <th>raw</th>
+                    <th>accuracy</th>
+                    <th>consistency</th>
+                    <th>mode</th>
+                    <th>date</th>
+                  </tr>
+                </thead>
+                <tbody id="accountHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="footer-left">
+        <button type="button" class="footer-link" data-info-modal="contact">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          contact
+        </button>
+        <button type="button" class="footer-link" data-info-modal="support">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          support
+        </button>
+        <button type="button" class="footer-link" data-info-modal="github">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          github
+        </button>
+        <button type="button" class="footer-link" data-info-modal="discord">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          discord
+        </button>
+        <button type="button" class="footer-link" data-info-modal="twitter">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+          twitter
+        </button>
+        <button type="button" class="footer-link" data-info-modal="terms">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          terms
+        </button>
+        <button type="button" class="footer-link" data-info-modal="security">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          security
+        </button>
+        <button type="button" class="footer-link" data-info-modal="privacy">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          privacy
+        </button>
+      </div>
+
+      <div class="footer-right">
+        <button type="button" id="footerThemeBtn" class="footer-link" title="Shift-click to toggle custom theme">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          <span id="footerThemeName">serika dark</span>
+        </button>
+        <button type="button" id="footerVersionBtn" class="footer-link">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.71 10 17.76 10 19c0 1.66-1.34 3-3 3s-3-1.34-3-3c0-1.31.84-2.41 2-2.83V7.83C4.84 7.41 4 6.31 4 5c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.31-.84 2.41-2 2.83v5.78c1.19-1.01 2.75-1.61 5-1.61 2.2 0 3.01-1.05 3.16-2.21C14.94 9.42 14 8.31 14 7c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.37-.93 2.52-2.19 2.88C17.47 12.16 15.83 14 13 14z"/></svg>
+          <span>v26.43.0</span>
+          <span class="version-new-badge" id="versionNewBadge">new</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Command Line Modal -->
+  <div id="commandLineModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Line">
+    <div class="command-line-box">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="cmdSearchInput" placeholder="Search..." autocomplete="off" />
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Generic Center Modal (Custom Time/Words, Custom Text, Quote Search, Mobile Settings, Info) -->
+  <div id="centerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="center-modal-box">
+      <div class="center-modal-header">
+        <h3 id="centerModalTitle">Modal</h3>
+        <button type="button" id="centerModalClose" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="centerModalBody" class="center-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notifications Drawer -->
+  <div id="notificationsBackdrop" class="drawer-backdrop hidden">
+    <aside id="notificationsDrawer" class="notifications-drawer" role="dialog" aria-label="Notifications">
+      <div class="drawer-header">
+        <span class="drawer-title">Notifications</span>
+        <button type="button" id="closeNotificationsBtn" class="modal-close-btn" aria-label="Close notifications">&times;</button>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-sec-title">Inbox <span class="inbox-count" id="inboxCount">0/0</span></div>
+        <p class="drawer-empty">Nothing here yet.</p>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-sec-title">Announcements</div>
+        <div id="announcementsList"></div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-sec-title">Notifications</div>
+        <div id="notificationsList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
