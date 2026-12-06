@@ -104,6 +104,9 @@
 
   // AudioContext for mechanical sounds
   let audioCtx = null;
+  const startSoundAudio = new Audio("assets/start-sound.wav");
+  startSoundAudio.preload = "auto";
+  startSoundAudio.volume = 0.7;
 
   // DOM helpers
   const $ = (id) => document.getElementById(id);
@@ -294,6 +297,16 @@
       gain.connect(audioCtx.destination);
       osc.start(now);
       osc.stop(now + 0.095);
+    } catch {
+      // Ignore audio failures if blocked by browser policy
+    }
+  }
+
+  function playTestStartSound() {
+    try {
+      startSoundAudio.currentTime = 0;
+      const p = startSoundAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     } catch {
       // Ignore audio failures if blocked by browser policy
     }
@@ -760,6 +773,7 @@
   function startTestIfNeeded() {
     if (testState.active || testState.finished) return;
     testState.active = true;
+    playTestStartSound();
     testState.startTime = performance.now();
     testState.elapsedSec = 0;
     testState.perSecond = [];
