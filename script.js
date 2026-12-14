@@ -3,8 +3,6 @@
 
   const DATA = window.MONKEY_DATA;
   const STORAGE_SETTINGS = "mt_recreation_settings_v1";
-  const STORAGE_USER = "mt_recreation_user_v1";
-  const STORAGE_USERS_DB = "mt_recreation_users_db_v1";
   const STORAGE_PRACTICE_HISTORY = "mt_recreation_practice_history_v1";
 
   const DEFAULT_SETTINGS = {
@@ -57,7 +55,6 @@
   };
 
   let settings = loadSettings();
-  let currentUser = loadCurrentUser();
   let currentRoute = "test";
 
   // Typing Engine State
@@ -126,41 +123,6 @@
 
   function saveSettings() {
     localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
-  }
-
-  function loadUsersDB() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_USERS_DB) || "[]");
-    } catch {
-      return [];
-    }
-  }
-
-  function saveUsersDB(users) {
-    localStorage.setItem(STORAGE_USERS_DB, JSON.stringify(users));
-  }
-
-  function loadCurrentUser() {
-    try {
-      const raw = localStorage.getItem(STORAGE_USER);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveCurrentUser() {
-    if (currentUser) {
-      localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
-      const db = loadUsersDB();
-      const idx = db.findIndex((u) => u.email === currentUser.email);
-      if (idx >= 0) {
-        db[idx] = currentUser;
-        saveUsersDB(db);
-      }
-    } else {
-      localStorage.removeItem(STORAGE_USER);
-    }
   }
 
   function loadPracticeHistory() {
@@ -326,13 +288,6 @@
 
   // ---------- Routing ----------
   function navigateTo(route, updateHash = true) {
-    if (route === "login" && currentUser) {
-      route = "account";
-    }
-    if (route === "account" && !currentUser) {
-      route = "login";
-    }
-
     currentRoute = route;
     setFocused(false);
 
@@ -341,11 +296,7 @@
     if (targetPage) targetPage.classList.remove("hidden");
 
     qsa(".nav-btn[data-route]").forEach((btn) => {
-      const btnRoute = btn.dataset.route;
-      btn.classList.toggle(
-        "active",
-        btnRoute === route || (btnRoute === "login" && route === "account")
-      );
+      btn.classList.toggle("active", btn.dataset.route === route);
     });
 
     if (updateHash) {
@@ -367,8 +318,6 @@
       setTimeout(() => $("kbClearBtn")?.blur(), 10);
     } else if (route === "settings") {
       renderSettingsPage();
-    } else if (route === "account") {
-      renderAccountPage();
     }
   }
 
@@ -654,19 +603,19 @@
     const typedLen = activeWord.typed.length;
     const letters = activeWordEl.querySelectorAll("letter");
 
-    let left = 0;
-    let top = activeWordEl.offsetTop - testState.scrollOffset;
+    let left = wordsEl.offsetLeft;
+    let top = wordsEl.offsetTop + activeWordEl.offsetTop - testState.scrollOffset;
 
     if (letters.length === 0) {
-      left = activeWordEl.offsetLeft;
+      left = wordsEl.offsetLeft + activeWordEl.offsetLeft;
     } else if (typedLen < letters.length) {
       const targetLetter = letters[typedLen];
-      left = activeWordEl.offsetLeft + targetLetter.offsetLeft;
-      top = activeWordEl.offsetTop + targetLetter.offsetTop - testState.scrollOffset;
+      left = wordsEl.offsetLeft + activeWordEl.offsetLeft + targetLetter.offsetLeft;
+      top = wordsEl.offsetTop + activeWordEl.offsetTop + targetLetter.offsetTop - testState.scrollOffset;
     } else {
       const lastLetter = letters[letters.length - 1];
-      left = activeWordEl.offsetLeft + lastLetter.offsetLeft + lastLetter.offsetWidth;
-      top = activeWordEl.offsetTop + lastLetter.offsetTop - testState.scrollOffset;
+      left = wordsEl.offsetLeft + activeWordEl.offsetLeft + lastLetter.offsetLeft + lastLetter.offsetWidth;
+      top = wordsEl.offsetTop + activeWordEl.offsetTop + lastLetter.offsetTop - testState.scrollOffset;
     }
 
     caret.style.left = `${left}px`;
@@ -792,11 +741,6 @@
     testState.elapsedSec = 0;
     testState.perSecond = [];
     testState.errorsInCurrentSec = 0;
-
-    if (currentUser) {
-      currentUser.testsStarted = (currentUser.testsStarted || 0) + 1;
-      saveCurrentUser();
-    }
 
     if (settings.mode === "time") {
       testState.timeLeft = settings.time;
@@ -976,12 +920,11 @@
       return;
     }
 
-    if (wordObj.typed.length === 0) {
-      if (settings.strictSpace) {
-        testState.keystrokesTotal++;
-        testState.errorsInCurrentSec++;
-        playClickSound(true);
+    if (wordObj.typed.length < wordObj.target.length) {
+      if (wordObj.typed.length === 0 && !settings.strictSpace) {
+        return;
       }
+      handleChar(" ");
       return;
     }
 
@@ -1180,37 +1123,6 @@
       savePracticeHistory(practiceHist);
     }
 
-    if (currentUser && !failed) {
-      currentUser.testsCompleted = (currentUser.testsCompleted || 0) + 1;
-      currentUser.timeTypingSec = (currentUser.timeTypingSec || 0) + totalSec;
-      const gainedXp = Math.max(10, Math.round(metrics.wpm * 0.5 + totalSec * 2));
-      currentUser.xp = (currentUser.xp || 0) + gainedXp;
-
-      if (settings.language === "english" && !settings.punctuation && !settings.numbers) {
-        const pbKey = settings.mode === "time" ? `time_${settings.time}` : settings.mode === "words" ? `words_${settings.words}` : null;
-        if (pbKey && ["time_15", "time_30", "time_60", "time_120", "words_10", "words_25", "words_50", "words_100"].includes(pbKey)) {
-          const prevPb = currentUser.pbs[pbKey];
-          if (!prevPb || metrics.wpm > prevPb.wpm) {
-            currentUser.pbs[pbKey] = { wpm: metrics.wpm, acc: metrics.acc };
-            resultObj.isPb = true;
-          }
-        }
-      }
-
-      currentUser.history = currentUser.history || [];
-      currentUser.history.unshift({
-        wpm: resultObj.wpm,
-        raw: resultObj.raw,
-        acc: resultObj.acc,
-        consistency: resultObj.consistency,
-        mode: resultObj.modeDesc,
-        date: resultObj.date
-      });
-      currentUser.history = currentUser.history.slice(0, 30);
-      saveCurrentUser();
-      updateAccountHeaderUI();
-    }
-
     testState.lastResult = resultObj;
     showResultScreen(resultObj);
   }
@@ -1230,13 +1142,12 @@
     $("resConsistency").textContent = `${res.consistency}%`;
     $("resTime").textContent = `${res.time}s`;
 
-    const totalSec = currentUser?.timeTypingSec || res.time;
+    const totalSec = res.time;
     const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
     const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
     const s = String(totalSec % 60).padStart(2, "0");
     $("resSessionTime").textContent = `${h}:${m}:${s} session`;
 
-    $("resultSignInNotice").classList.toggle("hidden", Boolean(currentUser));
     drawResultsChart();
   }
 
@@ -1721,245 +1632,6 @@
     });
   }
 
-  // ---------- Account & Auth ----------
-  function updateAccountHeaderUI() {
-    const btn = $("accountBtn");
-    const label = $("accountLabel");
-    const lvl = $("accountLevel");
-    const dropdown = $("accountDropdown");
-
-    if (currentUser) {
-      btn.dataset.route = "account";
-      label.textContent = currentUser.username;
-      label.classList.remove("hidden");
-      const levelNum = 1 + Math.floor((currentUser.xp || 0) / 100);
-      lvl.textContent = `lvl ${levelNum}`;
-      lvl.classList.remove("hidden");
-    } else {
-      btn.dataset.route = "login";
-      label.classList.add("hidden");
-      lvl.classList.add("hidden");
-      dropdown.classList.add("hidden");
-    }
-  }
-
-  function renderAccountPage() {
-    if (!currentUser) return;
-    $("profileAvatar").textContent = currentUser.username.charAt(0).toUpperCase();
-    $("profileName").textContent = currentUser.username;
-    $("profileJoined").textContent = `Joined ${currentUser.joined} · Local Profile`;
-
-    const xp = currentUser.xp || 0;
-    const lvl = 1 + Math.floor(xp / 100);
-    const rem = xp % 100;
-    $("profileLevel").textContent = `lvl ${lvl}`;
-    $("profileXpFill").style.width = `${rem}%`;
-    $("profileXpText").textContent = `${rem} / 100 xp`;
-
-    $("profStarted").textContent = String(currentUser.testsStarted || 0);
-    $("profCompleted").textContent = String(currentUser.testsCompleted || 0);
-    const sec = currentUser.timeTypingSec || 0;
-    const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
-    const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-    const ss = String(sec % 60).padStart(2, "0");
-    $("profTime").textContent = `${hh}:${mm}:${ss}`;
-
-    const timeGrid = $("pbTimeGrid");
-    timeGrid.innerHTML = "";
-    [15, 30, 60, 120].forEach((s) => {
-      const pb = currentUser.pbs?.[`time_${s}`];
-      timeGrid.innerHTML += `
-        <div>
-          <div class="pb-item-label">${s}s</div>
-          <div class="pb-item-val">${pb ? pb.wpm : "-"}</div>
-          <div class="pb-item-acc">${pb ? `${pb.acc}%` : "-"}</div>
-        </div>
-      `;
-    });
-
-    const wordsGrid = $("pbWordsGrid");
-    wordsGrid.innerHTML = "";
-    [10, 25, 50, 100].forEach((w) => {
-      const pb = currentUser.pbs?.[`words_${w}`];
-      wordsGrid.innerHTML += `
-        <div>
-          <div class="pb-item-label">${w} words</div>
-          <div class="pb-item-val">${pb ? pb.wpm : "-"}</div>
-          <div class="pb-item-acc">${pb ? `${pb.acc}%` : "-"}</div>
-        </div>
-      `;
-    });
-
-    const histBody = $("accountHistoryBody");
-    histBody.innerHTML = "";
-    const hist = currentUser.history || [];
-    if (hist.length === 0) {
-      histBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--sub-color)">Complete a test to record history</td></tr>`;
-    } else {
-      hist.forEach((h) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${h.wpm}</td>
-          <td>${h.raw}</td>
-          <td>${h.acc}%</td>
-          <td>${h.consistency}%</td>
-          <td>${escapeHtml(h.mode)}</td>
-          <td>${escapeHtml(h.date)}</td>
-        `;
-        histBody.appendChild(tr);
-      });
-    }
-  }
-
-  function setupAuthForms() {
-    qsa(".toggle-pw-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const inp = $(btn.dataset.target);
-        inp.type = inp.type === "password" ? "text" : "password";
-      });
-    });
-
-    $("registerForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const err = $("regError");
-      const username = $("regUsername").value.trim();
-      const email = $("regEmail").value.trim().toLowerCase();
-      const verifyEmail = $("regVerifyEmail").value.trim().toLowerCase();
-      const password = $("regPassword").value;
-      const verifyPassword = $("regVerifyPassword").value;
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (username.length < 3) return showFormError(err, "Username must be at least 3 characters.");
-      if (!emailRegex.test(email)) return showFormError(err, "Please enter a valid email address.");
-      if (email !== verifyEmail) return showFormError(err, "Emails do not match.");
-      if (password.length < 6) return showFormError(err, "Password must be at least 6 characters.");
-      if (password !== verifyPassword) return showFormError(err, "Passwords do not match.");
-
-      const db = loadUsersDB();
-      if (db.some((u) => u.email === email)) {
-        return showFormError(err, "An account with this email already exists.");
-      }
-
-      err.classList.add("hidden");
-      const newUser = {
-        username,
-        email,
-        password,
-        joined: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-        xp: 0,
-        testsStarted: 0,
-        testsCompleted: 0,
-        timeTypingSec: 0,
-        pbs: {},
-        history: []
-      };
-      db.push(newUser);
-      saveUsersDB(db);
-      currentUser = newUser;
-      saveCurrentUser();
-      updateAccountHeaderUI();
-      showToast(`Account created! Welcome, ${username}`);
-      navigateTo("account");
-    });
-
-    $("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const err = $("loginError");
-      const email = $("loginEmail").value.trim().toLowerCase();
-      const password = $("loginPassword").value;
-
-      if (!email || !password) return showFormError(err, "Please enter email and password.");
-
-      const db = loadUsersDB();
-      const found = db.find((u) => u.email === email && u.password === password);
-      if (!found) {
-        return showFormError(err, "Invalid email or password (register a local account on the left).");
-      }
-
-      err.classList.add("hidden");
-      currentUser = found;
-      saveCurrentUser();
-      updateAccountHeaderUI();
-      showToast(`Signed in as ${found.username}`);
-      navigateTo("account");
-    });
-
-    qsa(".oauth-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const provider = btn.dataset.oauth;
-        const demoEmail = `${provider.toLowerCase()}@demo.local`;
-        const db = loadUsersDB();
-        let user = db.find((u) => u.email === demoEmail);
-        if (!user) {
-          user = {
-            username: `${provider}Typist`,
-            email: demoEmail,
-            password: "",
-            joined: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-            xp: 140,
-            testsStarted: 4,
-            testsCompleted: 3,
-            timeTypingSec: 95,
-            pbs: {},
-            history: []
-          };
-          db.push(user);
-          saveUsersDB(db);
-        }
-        currentUser = user;
-        saveCurrentUser();
-        updateAccountHeaderUI();
-        showToast(`Signed in via ${provider} demo profile`);
-        navigateTo("account");
-      });
-    });
-
-    $("forgotPasswordBtn").addEventListener("click", () => {
-      openCenterModal(
-        "reset password",
-        `
-        <p style="color:var(--sub-color);margin:0;">Enter your local account email to reset its password.</p>
-        <input type="email" id="resetPwEmail" class="modal-input" placeholder="email" />
-        <input type="password" id="resetPwNew" class="modal-input" placeholder="new password (min 6 chars)" />
-        <div class="modal-btn-row">
-          <button type="button" class="small-pill-btn" id="cancelModalBtn">cancel</button>
-          <button type="button" class="accent-btn" id="confirmResetPwBtn">update password</button>
-        </div>
-        `,
-        () => {
-          $("cancelModalBtn").onclick = closeCenterModal;
-          $("confirmResetPwBtn").onclick = () => {
-            const em = $("resetPwEmail").value.trim().toLowerCase();
-            const np = $("resetPwNew").value;
-            const db = loadUsersDB();
-            const u = db.find((x) => x.email === em);
-            if (!u) return showToast("No local account found for that email", true);
-            if (np.length < 6) return showToast("Password must be at least 6 characters", true);
-            u.password = np;
-            saveUsersDB(db);
-            closeCenterModal();
-            showToast("Local password updated!");
-          };
-        }
-      );
-    });
-
-    $("accountSignOutBtn").addEventListener("click", signOut);
-  }
-
-  function showFormError(el, msg) {
-    el.textContent = msg;
-    el.classList.remove("hidden");
-  }
-
-  function signOut() {
-    currentUser = null;
-    saveCurrentUser();
-    updateAccountHeaderUI();
-    showToast("Signed out");
-    navigateTo("login");
-  }
-
   // ---------- Command Line ----------
   const cmdState = {
     open: false,
@@ -2410,31 +2082,9 @@
     });
 
     qsa(".nav-btn[data-route]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const route = btn.dataset.route;
-        if (route === "login" && currentUser) {
-          e.stopPropagation();
-          $("accountDropdown").classList.toggle("hidden");
-          return;
-        }
-        navigateTo(route);
-      });
-    });
-
-    qsa("[data-account-action]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        $("accountDropdown").classList.add("hidden");
-        const act = btn.dataset.accountAction;
-        if (act === "profile") navigateTo("account");
-        else if (act === "settings") navigateTo("settings");
-        else if (act === "logout") signOut();
+        navigateTo(btn.dataset.route);
       });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".account-menu-wrap")) {
-        $("accountDropdown").classList.add("hidden");
-      }
     });
 
     // Test Config
@@ -2576,7 +2226,6 @@
     $("resReplayBtn").addEventListener("click", toggleReplayPanel);
     $("replayPlayBtn").addEventListener("click", playReplay);
     $("resScreenshotBtn").addEventListener("click", downloadResultScreenshot);
-    $("resultSignInLink").addEventListener("click", () => navigateTo("login"));
 
     qsa(".chart-toggle[data-series]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2660,17 +2309,8 @@
 
     $("clearHistoryBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_PRACTICE_HISTORY);
-      if (currentUser) {
-        currentUser.history = [];
-        currentUser.pbs = {};
-        currentUser.xp = 0;
-        currentUser.testsStarted = 0;
-        currentUser.testsCompleted = 0;
-        currentUser.timeTypingSec = 0;
-        saveCurrentUser();
-      }
       if (currentRoute === "leaderboards") renderPracticeHistory();
-      showToast("Local history and personal bests cleared");
+      showToast("Local practice history cleared");
     });
 
     // Command Line Search & Backdrop
@@ -2987,10 +2627,8 @@
   // ---------- Init ----------
   function init() {
     applyAllVisualSettings();
-    updateAccountHeaderUI();
     renderNotifications();
     initKeyboardTester();
-    setupAuthForms();
     setupChartHover();
     bindEvents();
 
@@ -3006,11 +2644,16 @@
     }
 
     restartTest();
-    const validRoutes = ["test", "leaderboards", "keyboard", "about", "settings", "login", "account"];
+    const validRoutes = ["test", "leaderboards", "keyboard", "about", "settings"];
     if (validRoutes.includes(routePart)) {
       navigateTo(routePart, false);
     } else {
       navigateTo("test", false);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (currentRoute === "test" && !testState.finished) updateCaret();
+      });
     }
   }
 

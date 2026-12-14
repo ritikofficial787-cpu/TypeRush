@@ -1,7 +1,7 @@
 {
   "name": "typerush",
   "productName": "TypeRush",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "TypeRush - A minimalistic, customizable typing speed test desktop application",
   "main": "main.js",
   "author": "Ritik Singh",

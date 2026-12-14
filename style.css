@@ -1121,7 +1121,7 @@ letter.typo-below::after {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   padding: 10px 16px;
   border-radius: 14px;

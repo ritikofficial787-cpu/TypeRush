@@ -22,13 +22,13 @@
 </p>
 
 <p>
-  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe">
+  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.1.0.exe">
     <img src="https://img.shields.io/badge/Download_for_Windows_(.exe)-ffbe3b?style=for-the-badge&logo=windows&logoColor=111111" alt="Download TypeRush for Windows" />
   </a>
 </p>
 
 <p>
-  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe">Download App</a> •
+  <a href="https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.1.0.exe">Download App</a> •
   <a href="#live-demo">Live Demo</a> •
   <a href="#features">Features</a> •
   <a href="#screenshots">Screenshots</a> •
@@ -133,7 +133,7 @@ Built completely without frontend frameworks, databases, or backend dependencies
 
 Want to install **TypeRush** directly on your Windows PC without cloning or running commands?
 
-1. Click **[Download TypeRush Setup 1.0.0.exe](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.0.0.exe)** (or browse [Releases](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest)).
+1. Click **[Download TypeRush Setup 1.1.0.exe](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest/download/TypeRush.Setup.1.1.0.exe)** (or browse [Releases](https://github.com/ritikofficial787-cpu/TypeRush/releases/latest)).
 2. Double-click the downloaded `.exe` installer *(if Windows SmartScreen appears, click **More info** -> **Run anyway**)*.
 3. Launch **TypeRush** from your Desktop or Start Menu shortcut — works **100% offline**.
 
@@ -165,10 +165,10 @@ npm run dist
 Once complete, the installer is generated at:
 
 ```text
-dist/TypeRush Setup 1.0.0.exe
+dist/TypeRush Setup 1.1.0.exe
 ```
 
-You can run `TypeRush Setup 1.0.0.exe` on any Windows x64 machine to install **TypeRush** with Desktop and Start Menu shortcuts — no Node.js installation or internet connection required.
+You can run `TypeRush Setup 1.1.0.exe` on any Windows x64 machine to install **TypeRush** with Desktop and Start Menu shortcuts — no Node.js installation or internet connection required.
 
 ---
 
