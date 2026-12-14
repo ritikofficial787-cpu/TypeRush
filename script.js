@@ -2463,8 +2463,15 @@
     ]
   ];
 
+  const KB_SHIFT_MAP = {
+    "`": "~", "1": "!", "2": "@", "3": "#", "4": "$", "5": "%", "6": "^", "7": "&", "8": "*", "9": "(", "0": ")",
+    "-": "_", "=": "+", "[": "{", "]": "}", "\\": "|", ";": ":", "'": "\"", ",": "<", ".": ">", "/": "?"
+  };
+
   const kbTesterState = {
     soundEnabled: true,
+    capsOn: false,
+    shiftArmed: false,
     buffer: "",
     recent: [],
     testedCodes: new Set(),
@@ -2491,7 +2498,22 @@
 
         btn.addEventListener("pointerdown", (ev) => {
           ev.preventDefault();
-          activateKeyboardKey(keyDef.code, keyDef.char || keyDef.label, keyDef);
+          let outKey = keyDef.char || keyDef.label;
+          if (keyDef.code === "CapsLock") {
+            kbTesterState.capsOn = !kbTesterState.capsOn;
+          } else if (keyDef.code === "ShiftLeft" || keyDef.code === "ShiftRight") {
+            kbTesterState.shiftArmed = !kbTesterState.shiftArmed;
+          } else if (keyDef.char) {
+            const ch = keyDef.char;
+            if (/^[a-z]$/.test(ch)) {
+              const upper = kbTesterState.capsOn !== kbTesterState.shiftArmed;
+              outKey = upper ? ch.toUpperCase() : ch;
+            } else if (kbTesterState.shiftArmed && KB_SHIFT_MAP[ch]) {
+              outKey = KB_SHIFT_MAP[ch];
+            }
+            if (keyDef.char !== " ") kbTesterState.shiftArmed = false;
+          }
+          activateKeyboardKey(keyDef.code, outKey, keyDef);
         });
         const release = () => releaseKeyboardKey(keyDef.code);
         btn.addEventListener("pointerup", release);
@@ -2559,7 +2581,7 @@
       playTestStartSound();
     }
 
-    // Update live screen buffer
+    // Update live screen text box (characters, Space, Enter, Tab, Backspace, Delete only)
     if (code === "Backspace") {
       kbTesterState.buffer = kbTesterState.buffer.slice(0, -1);
     } else if (code === "Delete") {
@@ -2572,8 +2594,6 @@
       kbTesterState.buffer += "  ";
     } else if (displayKey && displayKey.length === 1) {
       kbTesterState.buffer += displayKey;
-    } else if (def) {
-      kbTesterState.buffer += `[${def.label}] `;
     }
 
     if (kbTesterState.buffer.length > 400) {
