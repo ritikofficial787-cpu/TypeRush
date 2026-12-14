@@ -867,7 +867,16 @@
       return;
     }
 
-    if (wordObj.typed.length >= wordObj.target.length + 12) return;
+    if (wordObj.typed.length >= wordObj.target.length + 2) {
+      playClickSound(true);
+      const wordEl = $("words").children[testState.activeWordIdx];
+      if (wordEl) {
+        wordEl.classList.remove("limit-shake");
+        void wordEl.offsetWidth;
+        wordEl.classList.add("limit-shake");
+      }
+      return;
+    }
 
     testState.keystrokesTotal++;
     if (isCorrect) {

@@ -703,6 +703,16 @@ html[data-focused="true"] #topBanner {
   border-bottom-color: var(--error-color);
 }
 
+.word.limit-shake {
+  animation: wordShake 0.18s ease;
+}
+
+@keyframes wordShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
 letter {
   display: inline-block;
   color: var(--sub-color);
